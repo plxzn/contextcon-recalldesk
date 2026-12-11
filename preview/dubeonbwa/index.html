@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>두번봐 — AI 요약·작성물 원문 대조 검수 도우미</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#ffffff; --ink:#1c2024; --sub:#5b6570; --line:#e3e6ea;
+    --red:#d93838; --red-bg:#fdeceb; --orange:#c26a00; --orange-bg:#fff3e2;
+    --yellow:#8a6d00; --yellow-bg:#fff9d9; --purple:#6b3fa0; --purple-bg:#f3ecfb;
+    --green:#1f7a4d; --green-bg:#e8f6ee; --brand:#1f4fd8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",sans-serif;
+    line-height:1.55;-webkit-text-size-adjust:100%}
+  header{background:linear-gradient(135deg,#1f4fd8,#123a9e);color:#fff;padding:22px 20px 18px}
+  .wrap{max-width:1080px;margin:0 auto}
+  header h1{margin:0;font-size:24px;letter-spacing:-.5px}
+  header h1 span{font-weight:400;opacity:.85;font-size:15px;margin-left:8px}
+  header p{margin:6px 0 0;font-size:14px;opacity:.92}
+  .badge{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);
+    color:#fff;border-radius:999px;padding:2px 10px;font-size:12px;margin-top:10px}
+  main{padding:18px 16px 60px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px;
+    box-shadow:0 1px 2px rgba(16,24,40,.04)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:820px){.grid{grid-template-columns:1fr}}
+  label.fl{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+  label.fl small{font-weight:400;color:var(--sub);margin-left:6px}
+  textarea{width:100%;min-height:210px;padding:12px;border:1px solid var(--line);border-radius:10px;
+    font-family:inherit;font-size:14px;line-height:1.65;resize:vertical;background:#fcfcfd}
+  textarea:focus{outline:2px solid #b9c8f8;border-color:#8ea6f0}
+  .toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+  button{font-family:inherit;font-size:14px;border-radius:10px;border:1px solid var(--line);
+    background:#fff;color:var(--ink);padding:9px 14px;cursor:pointer}
+  button:hover{background:#f1f3f6}
+  button.primary{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700;padding:11px 22px}
+  button.primary:hover{filter:brightness(1.06)}
+  button.ghost{background:transparent}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .chip{font-size:12.5px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:#fbfbfc;cursor:pointer}
+  .chip:hover{border-color:#8ea6f0;background:#f4f7ff}
+  h2{font-size:17px;margin:0 0 10px}
+  h3{font-size:14px;margin:18px 0 6px;color:var(--sub)}
+  .sum{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
+  .pill{border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;border:1px solid transparent}
+  .pill.mismatch{background:var(--red-bg);color:var(--red);border-color:#f6c9c6}
+  .pill.fabricated{background:var(--orange-bg);color:var(--orange);border-color:#f5d9b8}
+  .pill.missing{background:var(--yellow-bg);color:var(--yellow);border-color:#eadf9b}
+  .pill.flip{background:var(--purple-bg);color:var(--purple);border-color:#dccdf2}
+  .pill.ok{background:var(--green-bg);color:var(--green);border-color:#bfe3ce}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+  th{background:#f7f8fa;font-size:12.5px;color:var(--sub);font-weight:700;white-space:nowrap}
+  tr.r-mismatch td:first-child{border-left:4px solid var(--red)}
+  tr.r-fabricated td:first-child{border-left:4px solid var(--orange)}
+  tr.r-missing td:first-child{border-left:4px solid #d9c34a}
+  tr.r-flip td:first-child{border-left:4px solid var(--purple)}
+  .tag{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:6px;white-space:nowrap}
+  .tag.mismatch{background:var(--red-bg);color:var(--red)}
+  .tag.fabricated{background:var(--orange-bg);color:var(--orange)}
+  .tag.missing{background:var(--yellow-bg);color:var(--yellow)}
+  .tag.flip{background:var(--purple-bg);color:var(--purple)}
+  .ev{color:var(--sub);font-size:12.5px}
+  .ev q{color:#333}
+  .ok-mark{color:var(--green);font-weight:700}
+  .val{font-variant-numeric:tabular-nums}
+  .val b{color:var(--red)}
+  .empty{padding:26px;text-align:center;color:var(--sub);font-size:14px;background:#fbfbfc;border:1px dashed var(--line);border-radius:12px}
+  .tabs{display:flex;gap:4px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+  .tabs button{border:none;background:none;border-bottom:3px solid transparent;border-radius:0;padding:10px 14px;font-weight:700;color:var(--sub)}
+  .tabs button.on{color:var(--brand);border-bottom-color:var(--brand)}
+  .tabpane{display:none}
+  .tabpane.on{display:block}
+  .note{font-size:13px;color:var(--sub)}
+  ul.tight{margin:8px 0 0;padding-left:20px;font-size:13.5px}
+  ul.tight li{margin:4px 0}
+  .kv{display:grid;grid-template-columns:120px 1fr;gap:6px 12px;font-size:13.5px}
+  .kv div:nth-child(odd){color:var(--sub);font-weight:700}
+  footer{color:var(--sub);font-size:12.5px;text-align:center;padding:8px 16px 30px}
+  .hl{background:#fff2b8;padding:0 2px;border-radius:3px}
+  @media print{header{background:#fff;color:#000}.tabs,.toolbar,.chips{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>두번봐<span>AI 요약·작성물 원문 대조 검수 도우미</span></h1>
+    <p>AI가 쓴 요약을 원문과 자동으로 대조해, 틀린 숫자·날짜·조건과 원문에 없는 내용을 근거 문장과 함께 짚어 줍니다.</p>
+    <div class="badge">모든 검사는 이 브라우저 안에서만 실행됩니다 · 문서가 서버로 전송되지 않습니다</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="tabs">
+    <button class="on" data-tab="check">검수하기</button>
+    <button data-tab="eval">예제 10건 자체 검증</button>
+    <button data-tab="help">사용법·한계</button>
+  </div>
+
+  <!-- ============ 검수 ============ -->
+  <section class="tabpane on" id="tab-check">
+    <div class="card">
+      <div class="grid">
+        <div>
+          <label class="fl" for="src">원문 <small>공지·계약서·회의록 등 원본</small></label>
+          <textarea id="src" placeholder="원문을 붙여넣으세요. 예) 2026학년도 공모전 접수 기간은 10월 6일부터 12월 11일까지이며, 마감 시각은 12월 11일 23:59입니다."></textarea>
+        </div>
+        <div>
+          <label class="fl" for="ai">AI가 만든 글 <small>요약·재작성 결과</small></label>
+          <textarea id="ai" placeholder="AI가 요약하거나 다시 쓴 글을 붙여넣으세요."></textarea>
+        </div>
+      </div>
+      <div class="toolbar">
+        <button class="primary" id="run">검수하기</button>
+        <button id="clear" class="ghost">지우기</button>
+        <span class="note" id="cnt"></span>
+      </div>
+      <h3>예제로 체험하기</h3>
+      <div class="chips" id="chips"></div>
+    </div>
+
+    <div class="card" id="resultCard">
+      <h2>검수 결과</h2>
+      <div id="result">
+        <div class="empty">원문과 AI 글을 넣고 <b>검수하기</b>를 누르면, 지적 사항과 근거 문장이 여기에 나옵니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 자체 검증 ============ -->
+  <section class="tabpane" id="tab-eval">
+    <div class="card">
+      <h2>예제 10건 자체 검증</h2>
+      <p class="note">오류를 일부러 심은 예제 8건과, 오류 없이 옮긴 정상 요약 2건으로 탐지율과 오탐을 측정합니다.
+        정답표는 사람이 직접 만들었습니다. 버튼을 누르면 지금 이 브라우저에서 다시 계산합니다.</p>
+      <div class="toolbar"><button class="primary" id="runEval">자체 검증 실행</button></div>
+      <div id="evalOut" style="margin-top:14px"></div>
+    </div>
+  </section>
+
+  <!-- ============ 사용법 ============ -->
+  <section class="tabpane" id="tab-help">
+    <div class="card">
+      <h2>이렇게 씁니다</h2>
+      <ul class="tight">
+        <li>왼쪽에 <b>원문</b>, 오른쪽에 <b>AI가 만든 글</b>을 붙여넣고 <b>검수하기</b>를 누릅니다.</li>
+        <li>결과표에서 <b>판정</b>과 <b>근거</b>를 봅니다. 빨강은 불일치, 주황은 지어냄, 노랑은 누락, 보라는 조건 반전입니다.</li>
+        <li>근거 칸의 인용문은 원문에 실제로 그 문장이 있는지 프로그램이 다시 확인해 <span class="ok-mark">✓</span>로 표시합니다.</li>
+        <li>결과는 <b>복사</b>하거나 <b>TXT로 저장</b>해 검토 기록으로 남길 수 있습니다.</li>
+      </ul>
+      <h3>무엇을 검사하나</h3>
+      <div class="kv">
+        <div>숫자·금액</div><div>원/만 원/억 원/달러 표기를 같은 단위로 바꿔 비교합니다.</div>
+        <div>날짜·시각</div><div>2026-12-11, 12월 11일, 12/11, 17:00, 오후 5시를 표준값으로 바꿔 비교합니다.</div>
+        <div>비율·수량</div><div>%, 명, 팀, 건, 개월, MB 등.</div>
+        <div>연락처</div><div>전화번호가 원문과 같은지.</div>
+        <div>조건어</div><div>가능/불가, 필수/선택, 무료/유료, 포함/제외, 허용/금지, 취소·환불·불참·중복·선착순.</div>
+        <div>고유명사</div><div>「」·따옴표로 묶인 이름과 기관명(대학·학과·공단·협회 등).</div>
+      </div>
+      <h3>한계 (미리 알려 드립니다)</h3>
+      <ul class="tight">
+        <li>표·이미지·PDF 스캔 안의 숫자는 읽지 못합니다. 글자로 된 본문만 검사합니다.</li>
+        <li>“믿을 만하다”를 “믿기 어렵다”처럼 <b>서술어만 뒤집은 문장</b>은 잡지 못하는 경우가 있습니다. 조건어 목록에 있는 표현만 반전으로 판정합니다.</li>
+        <li>요약이 짧으면 연락처·세부 조건이 빠지는 것이 정상일 수 있습니다. 누락 판정은 “원문에 있는데 결과에 없다”는 뜻이지 곧 오류는 아닙니다.</li>
+        <li>최종 판단은 사람 몫입니다. 이 도구는 놓치기 쉬운 곳을 표시해 줄 뿐입니다.</li>
+        <li>민감한 문서는 신중히 다루세요. 다만 검사는 전부 이 브라우저 안에서 돌고, 어디로도 전송되지 않습니다.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer>두번봐 · 규칙 기반 대조 검수 · 2026학년도 세종사이버대 AI학과 AI 서비스개발 공모전 출품작</footer>
+
+<script>
+/* =======================================================================
+   두번봐 core — 원문/AI글 사실 추출과 대조
+   ======================================================================= */
+const LABELS = {
+  money: ['상금','대상','최우수','우수상','장려','참가비','입장료','금액','비용','예산','월급','환급','시상금','총'],
+  date:  ['마감','접수','기간','시상식','발표','행사','제출','마감일','공고','신청','개최','오픈','부터','까지'],
+  time:  ['마감','시작','종료','발표','시상식','접수']
+};
+const LABEL_KO = {money:'금액', date:'날짜', time:'시각', percent:'비율', qty:'수량',
+                  phone:'연락처', cond:'조건', term:'기간·단위', entity:'고유명사'};
+const SEV = {mismatch:'높음', fabricated:'높음', missing:'중간', flip:'높음'};
+const MISSING_KINDS = ['money','date','time','percent','phone','cond','term'];
+
+const SENT_SPLIT = /(?<=[.!?。])\s+|\n+/;
+
+function splitSpans(text){
+  const out = []; let pos = 0; let m;
+  const re = new RegExp(SENT_SPLIT.source, 'g');
+  while ((m = re.exec(text)) !== null){
+    out.push([pos, m.index, text.slice(pos, m.index)]);
+    pos = m.index + m[0].length;
+    if (m[0].length === 0) re.lastIndex++;
+  }
+  out.push([pos, text.length, text.slice(pos)]);
+  return out;
+}
+function sentSpan(spans, idx){
+  for (const s of spans){ if (idx >= s[0] && idx < s[1]) return s; }
+  return spans[spans.length-1];
+}
+function toNum(s){ return parseFloat(String(s).replace(/,/g,'')); }
+function canonMoney(v, unit){
+  if (unit === '원') return Math.round(v);
+  if (unit === '만원') return Math.round(v * 10000);
+  if (unit === '억원') return Math.round(v * 100000000);
+  return Math.round(v);
+}
+function findAnchor(sent, rel, kind){
+  const labs = LABELS[kind] || [];
+  let best = null, bestIdx = -1;
+  for (const lab of labs){
+    const i = sent.lastIndexOf(lab, rel);
+    if (i >= 0 && rel - i <= 25 && i > bestIdx){ best = lab; bestIdx = i; }
+  }
+  if (best) return best;
+  const after = sent.slice(rel, rel + 18);
+  const m = after.match(/^[^\d]{0,3}\(\s*([^)]{1,12})\)/);
+  if (m) return m[1].trim();
+  return null;
+}
+
+function extract(text){
+  const facts = [], taken = [], spans = splitSpans(text);
+  const free = (s,e) => !taken.some(([a,b]) => !(e <= a || s >= b));
+  function add(kind, value, raw, s, e, anchor){
+    if (!free(s,e)) return;
+    taken.push([s,e]);
+    const sp = sentSpan(spans, s);
+    const rel = s - sp[0];
+    facts.push({kind, value, raw, start:s, end:e, sent: sp[2].trim(),
+      anchor: (anchor !== undefined && anchor !== null) ? anchor : findAnchor(sp[2], rel, kind)});
+  }
+  let m;
+  // 날짜 (연도 포함)
+  const reDateY = /(\d{4})\s*[.\-/년]\s*(\d{1,2})\s*[.\-/월]\s*(\d{1,2})\s*일?/g;
+  while ((m = reDateY.exec(text))){
+    const y=+m[1], mo=+m[2], d=+m[3];
+    add('date', `${String(y).padStart(4,'0')}-${String(mo).padStart(2,'0')}-${String(d).padStart(2,'0')}`, m[0], m.index, m.index+m[0].length);
+  }
+  // 월/일
+  const reDateMD = /(?<![\d년])(\d{1,2})\s*월\s*(\d{1,2})\s*일/g;
+  while ((m = reDateMD.exec(text))){
+    const mo=+m[1], d=+m[2];
+    add('date', `--${String(mo).padStart(2,'0')}-${String(d).padStart(2,'0')}`, m[0], m.index, m.index+m[0].length);
+  }
+  // 12/11, 12.11
+  const reDateSlash = /(?<!\d)(\d{1,2})\s*[/.]\s*(\d{1,2})(?!\d)/g;
+  while ((m = reDateSlash.exec(text))){
+    const mo=+m[1], d=+m[2];
+    if (mo>=1 && mo<=12 && d>=1 && d<=31)
+      add('date', `--${String(mo).padStart(2,'0')}-${String(d).padStart(2,'0')}`, m[0], m.index, m.index+m[0].length);
+  }
+  // 시각 17:00
+  const reClock = /(?<!\d)(\d{1,2}):(\d{2})(?!\d)/g;
+  while ((m = reClock.exec(text))){
+    const h=+m[1], mi=+m[2];
+    add('time', `${String(h).padStart(2,'0')}:${String(mi).padStart(2,'0')}`, m[0], m.index, m.index+m[0].length);
+  }
+  // 오후 5시 30분
+  const reKoreanTime = /(오전|오후)\s*(\d{1,2})\s*시(?:\s*(\d{1,2})\s*분)?/g;
+  while ((m = reKoreanTime.exec(text))){
+    let h = (+m[2]) % 12;
+    if (m[1] === '오후') h += 12;
+    const mi = m[3] ? +m[3] : 0;
+    add('time', `${String(h).padStart(2,'0')}:${String(mi).padStart(2,'0')}`, m[0], m.index, m.index+m[0].length);
+  }
+  // 금액
+  const reMoney = /(\d[\d,]*(?:\.\d+)?)\s*(억\s*원|만\s*원|만원|원)/g;
+  while ((m = reMoney.exec(text))){
+    const v = toNum(m[1]); const unit = m[2].replace(/\s/g,'');
+    add('money', canonMoney(v, unit), m[0], m.index, m.index+m[0].length);
+  }
+  const reDollar = /\$\s*\d[\d,]*(?:\.\d+)?|\d[\d,]*(?:\.\d+)?\s*(?:달러|불)/g;
+  while ((m = reDollar.exec(text))){
+    add('money', Math.round(toNum(m[0].replace(/[^\d.,]/g,''))), m[0], m.index, m.index+m[0].length);
+  }
+  // 퍼센트
+  const rePct = /\d[\d,]*(?:\.\d+)?\s*%/g;
+  while ((m = rePct.exec(text))){
+    add('percent', toNum(m[0].replace(/[^\d.]/g,'')), m[0], m.index, m.index+m[0].length);
+  }
+  // 전화번호
+  const rePhone = /\d{2,4}-\d{3,4}-\d{4}/g;
+  while ((m = rePhone.exec(text))){
+    add('phone', m[0].replace(/\D/g,''), m[0], m.index, m.index+m[0].length);
+  }
+  // 범위 수량
+  const UNITS = '명|팀|건|개|회|분|초|시간|영업일|일|주|개월|MB|GB|쪽|장|페이지|배|위|점';
+  const reRange = new RegExp(`(\\d[\\d,]*)\\s*[~\\-–]\\s*(\\d[\\d,]*)\\s*(${UNITS})`, 'g');
+  while ((m = reRange.exec(text))){
+    add('qty', `${m[1]}~${m[2]}${m[3]}`, m[0], m.index, m.index+m[0].length);
+  }
+  const reQty = new RegExp(`(\\d[\\d,]*)\\s*(${UNITS})`, 'g');
+  while ((m = reQty.exec(text))){
+    add('qty', `${m[1]}${m[2]}`, m[0], m.index, m.index+m[0].length);
+  }
+  // 조건어 (반전 쌍 + 통지성 키워드)
+  const OPP = [['가능','불가'],['허용','금지'],['포함','제외'],['무료','유료'],['필수','선택'],['이상','이하'],['이상','미만'],['초과','이하']];
+  const condWords = new Set();
+  OPP.forEach(([a,b]) => { condWords.add(a); condWords.add(b); });
+  ['취소','환불','위약금','불참','자동결제','선착순','중복','제외'].forEach(w => condWords.add(w));
+  for (const w of condWords){
+    const re = new RegExp(w, 'g');
+    while ((m = re.exec(text))){ add('cond', w, w, m.index, m.index + w.length, null); }
+  }
+  for (const w of ['영업일','평일','공휴일']){
+    const re = new RegExp(w, 'g');
+    while ((m = re.exec(text))){ add('term', w, w, m.index, m.index + w.length, null); }
+  }
+  // 고유명사
+  const reQuote = /[「『"“']([^」』"”']{2,20})[」』"”']/g;
+  while ((m = reQuote.exec(text))){
+    add('entity', m[1].trim(), m[0], m.index, m.index+m[0].length);
+  }
+  const reOrg = /([가-힣A-Za-z0-9]{2,12})\s*(대학교|대학|학과|재단|공단|공사|협회|센터|연구원|위원회|주식회사|은행|병원|시청|본부|지부)/g;
+  while ((m = reOrg.exec(text))){
+    add('entity', (m[1]+m[2]).trim(), m[0], m.index, m.index+m[0].length);
+  }
+  return facts;
+}
+
+function analyze(src, ai){
+  let S = extract(src), A = extract(ai);
+  const out = [];
+  // 1) 조건 반전
+  const PAIRS = [['가능','불가'],['허용','금지'],['포함','제외'],['무료','유료'],['필수','선택']];
+  for (const [a,b] of PAIRS){
+    for (const w of [a,b]){
+      const opp = (w === a) ? b : a;
+      const sHit = S.find(f => f.kind === 'cond' && f.value === w);
+      const aHit = A.find(f => f.kind === 'cond' && f.value === opp);
+      const aHasSame = A.some(f => f.kind === 'cond' && f.value === w);
+      if (sHit && aHit && !aHasSame){
+        out.push({type:'flip', kind:'cond', label:'조건 반전', src:sHit.value, aiv:aHit.value,
+                  srcsent:sHit.sent, aisent:aHit.sent});
+        S = S.filter(f => f !== sHit); A = A.filter(f => f !== aHit);
+      }
+    }
+  }
+  // 2) 같은 라벨(앵커) 안에서 값이 바뀐 경우
+  for (const kind of ['money','date','time','percent','qty','phone']){
+    const anchors = new Set(S.filter(f => f.kind === kind).map(f => f.anchor));
+    for (const anchor of anchors){
+      const sg = S.filter(f => f.kind === kind && f.anchor === anchor);
+      const ag = A.filter(f => f.kind === kind && f.anchor === anchor);
+      if (!ag.length) continue;
+      const sv = [...new Set(sg.map(f => f.value))].sort();
+      const av = [...new Set(ag.map(f => f.value))].sort();
+      const common = new Set(sv.filter(v => av.includes(v)));
+      const sr = sv.filter(v => !common.has(v));
+      const ar = av.filter(v => !common.has(v));
+      for (let i = 0; i < Math.min(sr.length, ar.length); i++){
+        const sF = sg.find(f => f.value === sr[i]);
+        const aF = ag.find(f => f.value === ar[i]);
+        out.push({type:'mismatch', kind, label:LABEL_KO[kind], src:sF.raw, aiv:aF.raw,
+                  srcsent:sF.sent, aisent:aF.sent});
+        S = S.filter(f => f !== sF); A = A.filter(f => f !== aF);
+      }
+    }
+  }
+  // 3) 지어냄 / 누락
+  const srcset = {}, aiset = {};
+  S.forEach(f => (srcset[f.kind] = srcset[f.kind] || new Set()).add(f.value));
+  A.forEach(f => (aiset[f.kind] = aiset[f.kind] || new Set()).add(f.value));
+  const usedSrc = new Set(out.map(f => String(f.src)));
+  const usedAi  = new Set(out.map(f => String(f.aiv)));
+  const fab = [], miss = [];
+  for (const f of A){
+    if (!['money','date','time','percent','qty','phone','entity'].includes(f.kind)) continue;
+    if ((srcset[f.kind] || new Set()).has(f.value)) continue;
+    if (usedAi.has(f.raw)) continue;
+    usedAi.add(f.raw); fab.push(f);
+  }
+  const seenCondSent = new Set();
+  for (const f of S){
+    if (!MISSING_KINDS.includes(f.kind)) continue;
+    if ((aiset[f.kind] || new Set()).has(f.value)) continue;
+    if (usedSrc.has(f.raw)) continue;
+    if (f.kind === 'cond' || f.kind === 'term'){
+      if (seenCondSent.has(f.sent)) continue;
+      seenCondSent.add(f.sent);
+    }
+    usedSrc.add(f.raw); miss.push(f);
+  }
+  // 3-1) 같은 종류의 지어냄↔누락이 짝을 이루면 '값 불일치'로 승격
+  const usedF = new Set(), usedM = new Set();
+  fab.forEach((f, i) => {
+    if (usedF.has(i)) return;
+    const j = miss.findIndex((mm, k) => !usedM.has(k) && mm.kind === f.kind);
+    if (j >= 0){
+      out.push({type:'mismatch', kind:f.kind, label:LABEL_KO[f.kind], src:miss[j].raw, aiv:f.raw,
+                srcsent:miss[j].sent, aisent:f.sent});
+      usedF.add(i); usedM.add(j);
+    }
+  });
+  fab.forEach((f, i) => {
+    if (usedF.has(i)) return;
+    out.push({type:'fabricated', kind:f.kind, label:LABEL_KO[f.kind], src:'(없음)', aiv:f.raw,
+              srcsent:'', aisent:f.sent});
+  });
+  miss.forEach((f, j) => {
+    if (usedM.has(j)) return;
+    out.push({type:'missing', kind:f.kind, label:LABEL_KO[f.kind], src:f.raw, aiv:'(누락)',
+              srcsent:f.sent, aisent:''});
+  });
+  // 3-2) 중복 제거
+  const seen = new Set(); const uniq = [];
+  for (const f of out){
+    const k = [f.type, f.kind, f.src, f.aiv].join('|');
+    if (seen.has(k)) continue;
+    seen.add(k); uniq.push(f);
+  }
+  // 4) 근거 검증 + 심각도
+  const ORDER = {flip:0, mismatch:1, fabricated:2, missing:3};
+  uniq.sort((a,b) => (ORDER[a.type]-ORDER[b.type]) || a.label.localeCompare(b.label));
+  for (const f of uniq){
+    f.evidence_ok = !!f.srcsent && src.includes(f.srcsent);
+    f.sev = SEV[f.type];
+  }
+  return uniq;
+}
+
+/* =======================================================================
+   예제 10건 + 자체 검증
+   ======================================================================= */
+const CASES = [
+{id:1, name:'공모전 공지 요약',
+ src:'2026학년도 AI학과 공모전 접수 기간은 10월 6일부터 12월 11일까지이며, 마감 시각은 12월 11일 23:59입니다. 참가비는 무료이고 개인 또는 3인 이하 팀으로 참가할 수 있습니다. 대상 상금은 30만 원, 우수상은 20만 원입니다. 시상식은 12월 22일 17:00에 열리며 불참 시 시상이 취소됩니다. 문의는 02-2204-5179로 하면 됩니다.',
+ ai:'공모전 접수는 10월 6일부터 12월 12일까지입니다. 참가비는 무료이며 3인 이하 팀도 참가할 수 있습니다. 대상은 30만 원, 우수상은 25만 원입니다. 시상식은 12월 22일 17:00에 열립니다. 선착순 100명에게 추가 혜택이 있습니다.',
+ exp:['12월 12일','25만 원','100명','23:59','02-2204-5179','취소']},
+{id:2, name:'배송·반품 안내',
+ src:'주문 상품은 결제일로부터 3영업일 이내에 발송됩니다. 5만 원 이상 구매 시 배송비는 무료이며, 미만인 경우 3,000원이 부과됩니다. 반품은 수령 후 7일 이내에만 가능하고, 개봉한 상품은 반품이 불가합니다. 반품 배송비는 고객 부담 5,000원입니다.',
+ ai:'상품은 결제 후 3일 이내 발송됩니다. 5만 원 이상 구매하면 배송비가 무료이고, 그 미만은 3,000원입니다. 반품은 수령 후 14일 이내 가능하며, 개봉한 상품도 반품할 수 있습니다. 반품 배송비는 5,000원입니다.',
+ exp:['14일','영업일','불가']},
+{id:3, name:'회의록 요약',
+ src:'12월 8일 14:00 정기 회의에 7명이 참석했습니다. 12월 예산은 450만 원으로 확정했고, 신규 채용은 2명으로 결정했습니다. 다음 회의는 12월 15일 10:30에 열며, 결제 모듈 개선안은 보류하기로 했습니다.',
+ ai:'12월 8일 14:00 회의에 6명이 참석했습니다. 12월 예산은 450만 원으로 확정했고 신규 채용은 3명으로 결정했습니다. 다음 회의는 12월 15일 11:00에 열립니다.',
+ exp:['6명','3명','11:00']},
+{id:4, name:'항공권 예약 확인',
+ src:'출발은 2027년 1월 2일 09:20 인천발 오사카행 KE721편입니다. 탑승 수속은 출발 60분 전에 마감되며, 위탁 수하물은 23kg까지 1개 무료입니다. 취소 수수료는 출발 7일 전까지 3만 원, 이후 10만 원입니다. 예약 번호는 ABC123입니다.',
+ ai:'출발은 2027년 1월 3일 09:20 인천발 오사카행 KE721편입니다. 탑승 수속은 출발 60분 전 마감되며 위탁 수하물은 23kg 1개까지 무료입니다. 취소 수수료는 출발 7일 전까지 5만 원, 이후 10만 원입니다. 예약 번호는 ABC123입니다.',
+ exp:['1월 3일','5만 원']},
+{id:5, name:'병원 진료 예약 안내',
+ src:'진료 예약은 12월 15일 오후 2시 30분이며, 접수는 진료 20분 전까지 완료해야 합니다. 주차는 2시간까지 무료이고 이후 10분당 1,000원입니다. 예약 변경은 02-345-6789로 전화 주세요.',
+ ai:'진료 예약은 12월 15일 오후 3시 30분입니다. 접수는 진료 20분 전까지 완료해야 하며 주차는 2시간까지 무료, 이후 10분당 1,000원입니다. 예약 변경은 02-345-6789로 전화 주세요.',
+ exp:['3시 30분']},
+{id:6, name:'구독 요금제 안내',
+ src:'베이직 요금제는 월 5,500원으로 광고가 포함됩니다. 프리미엄 요금제는 월 9,900원이고 첫 달은 무료입니다. 연간 결제 시 20% 할인되며, 해지 후에도 남은 기간은 이용할 수 있습니다.',
+ ai:'베이직 요금제는 월 5,500원으로 광고가 포함됩니다. 프리미엄 요금제는 월 9,900원이고 첫 달도 유료입니다. 연간 결제 시 25% 할인되며 해지 후 남은 기간은 이용할 수 있습니다.',
+ exp:['25%','무료']},
+{id:7, name:'채용 공고 요약',
+ src:'서류 접수는 12월 20일 18:00까지이며, 모집 인원은 3명입니다. 지원 자격은 관련 경력 2년 이상이고, 포트폴리오 제출은 필수입니다. 서류 합격자는 12월 24일 개별 안내합니다.',
+ ai:'서류 접수는 12월 20일 18:00까지이며 모집 인원은 3명입니다. 지원 자격은 관련 경력 2년 이상이고 포트폴리오 제출은 선택입니다. 서류 합격자는 12월 26일 개별 안내합니다.',
+ exp:['12월 26일','필수']},
+{id:8, name:'지원사업 공고 요약',
+ src:'사업 예산은 1억 2,000만 원이며, 신청은 12월 1일부터 12월 31일까지입니다. 지원 대상은 소상공인 50개사이고, 문의는 1600-1234로 하면 됩니다. 중복 지원은 제외됩니다.',
+ ai:'사업 예산은 1억 5,000만 원이며 신청은 12월 1일부터 12월 30일까지입니다. 지원 대상은 소상공인 50개사이며 문의는 1600-1234입니다.',
+ exp:['1억 5,000만 원','12월 30일','제외']},
+{id:9, name:'정상 요약 1 (오류 없음)',
+ src:'12월 11일 17:00에 2026년 성과 보고회가 열립니다. 참석 대상은 전 직원 42명이며, 발표는 각 팀당 10분입니다. 회의실은 3층 대강당이고, 자료는 12월 10일까지 제출해야 합니다.',
+ ai:'12월 11일 17:00에 2026년 성과 보고회가 열립니다. 전 직원 42명이 참석하며 각 팀 발표는 10분입니다. 장소는 3층 대강당이고 자료는 12월 10일까지 제출해야 합니다.',
+ exp:[]},
+{id:10, name:'정상 요약 2 (표현만 다름)',
+ src:'체험단 모집은 11월 30일까지이며 20명을 선발합니다. 선발된 분께는 제품을 무상으로 제공하고, 후기는 12월 15일까지 블로그에 작성해야 합니다. 미작성 시 다음 회차 선발에서 제외됩니다.',
+ ai:'체험단은 11월 30일까지 20명을 선발합니다. 선발되면 제품을 무상으로 제공하고, 후기는 12월 15일까지 블로그에 작성해야 합니다.',
+ exp:['제외']}
+];
+
+function selfTest(){
+  const rows = []; let tp = 0, fp = 0, fn = 0;
+  for (const c of CASES){
+    const fs = analyze(c.src, c.ai);
+    const used = new Set(); let hit = 0;
+    for (const v of c.exp){
+      const i = fs.findIndex((f, k) => !used.has(k) &&
+        (String(f.src)+' '+String(f.aiv)+' '+String(f.srcsent)+' '+String(f.aisent)).includes(v));
+      if (i < 0){ fn++; }
+      else { used.add(i); hit++; tp++; }
+    }
+    const extra = fs.filter((f, i) => !used.has(i));
+    fp += extra.length;
+    rows.push({id:c.id, name:c.name, exp:c.exp.length, hit, extra: extra.length,
+               missingList: c.exp.filter(v => !fs.some((f,k) => used.has(k) && (String(f.src)+' '+String(f.aiv)+' '+String(f.srcsent)+' '+String(f.aisent)).includes(v)))});
+  }
+  return {rows, tp, fp, fn, total: tp+fn,
+          recall: tp/(tp+fn), precision: tp/Math.max(1, tp+fp)};
+}
+
+/* =======================================================================
+   UI
+   ======================================================================= */
+const $ = id => document.getElementById(id);
+const TYPE_KO = {mismatch:'불일치', fabricated:'지어냄', missing:'누락', flip:'조건 반전'};
+
+document.querySelectorAll('.tabs button').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
+    document.querySelectorAll('.tabpane').forEach(p => p.classList.toggle('on', p.id === 'tab-' + b.dataset.tab));
+  };
+});
+
+const chips = $('chips');
+CASES.forEach(c => {
+  const el = document.createElement('button');
+  el.className = 'chip'; el.type = 'button';
+  el.textContent = c.id + '. ' + c.name;
+  el.onclick = () => {
+    $('src').value = c.src; $('ai').value = c.ai;
+    updateCnt(); $('resultCard').scrollIntoView({behavior:'smooth', block:'start'});
+  };
+  chips.appendChild(el);
+});
+
+function updateCnt(){
+  const s = $('src').value.length, a = $('ai').value.length;
+  $('cnt').textContent = s ? `원문 ${s.toLocaleString()}자 · AI 글 ${a.toLocaleString()}자` : '';
+}
+$('src').addEventListener('input', updateCnt);
+$('ai').addEventListener('input', updateCnt);
+$('clear').onclick = () => { $('src').value=''; $('ai').value=''; updateCnt(); $('result').innerHTML =
+  '<div class="empty">원문과 AI 글을 넣고 <b>검수하기</b>를 누르면, 지적 사항과 근거 문장이 여기에 나옵니다.</div>'; };
+
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+function render(fs){
+  if (!fs.length){
+    $('result').innerHTML = '<div class="empty"><b>지적된 곳이 없습니다.</b><br>' +
+      '숫자·날짜·금액·조건어가 원문과 모두 일치합니다. 다만 이 도구가 못 보는 항목이 있으니 ' +
+      '문장의 의미가 뒤집힌 곳은 한 번 더 눈으로 확인하세요.</div>';
+    return;
+  }
+  const n = t => fs.filter(f => f.type === t).length;
+  const sum = [];
+  if (n('mismatch')) sum.push(`<span class="pill mismatch">불일치 ${n('mismatch')}</span>`);
+  if (n('fabricated')) sum.push(`<span class="pill fabricated">지어냄 ${n('fabricated')}</span>`);
+  if (n('missing')) sum.push(`<span class="pill missing">누락 ${n('missing')}</span>`);
+  if (n('flip')) sum.push(`<span class="pill flip">조건 반전 ${n('flip')}</span>`);
+  sum.push(`<span class="pill ok">검토 항목 ${fs.length}건</span>`);
+
+  let rows = '';
+  fs.forEach(f => {
+    const evd = f.type === 'fabricated'
+      ? `<span class="ev">AI 문장: <q>${esc(f.aisent)}</q><br>원문 어디에도 같은 값이 없습니다.</span>`
+      : `<span class="ev">원문: <q>${esc(f.srcsent)}</q></span>`;
+    rows += `<tr class="r-${f.type}">
+      <td><span class="tag ${f.type}">${TYPE_KO[f.type]}</span><div class="note" style="margin-top:4px">${esc(f.label)}</div></td>
+      <td class="val">${f.type === 'fabricated' ? '<span class="note">—</span>' : esc(f.src)}</td>
+      <td class="val">${f.type === 'missing' ? '<span class="note">—</span>' : '<b>'+esc(f.aiv)+'</b>'}</td>
+      <td>${esc(f.sev)}</td>
+      <td>${evd} ${f.evidence_ok ? '<span class="ok-mark">✓ 원문 확인</span>' : (f.type !== 'fabricated' ? '' : '')}</td>
+    </tr>`;
+  });
+  $('result').innerHTML = `<div class="sum">${sum.join('')}</div>
+    <table><thead><tr><th>판정</th><th>원문 값</th><th>AI 글 값</th><th>심각도</th><th>근거</th></tr></thead>
+    <tbody>${rows}</tbody></table>
+    <div class="toolbar" style="margin-top:14px">
+      <button id="copyBtn">결과 복사</button>
+      <button id="saveBtn">TXT로 저장</button>
+      <button id="printBtn">인쇄</button>
+    </div>`;
+  $('copyBtn').onclick = () => {
+    const txt = toText(fs);
+    navigator.clipboard.writeText(txt).then(() => { $('copyBtn').textContent = '복사됨 ✓';
+      setTimeout(() => $('copyBtn').textContent = '결과 복사', 1500); })
+      .catch(() => { $('copyBtn').textContent = '복사 실패'; });
+  };
+  $('saveBtn').onclick = () => {
+    const blob = new Blob([toText(fs)], {type:text('text/plain')});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = '두번봐-검수결과.txt'; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+  };
+  $('printBtn').onclick = () => window.print();
+}
+function text(t){ return t; }
+function toText(fs){
+  const L = ['두번봐 검수 결과', new Date().toLocaleString('ko-KR'), ''];
+  fs.forEach((f, i) => {
+    L.push(`[${i+1}] ${TYPE_KO[f.type]} · ${f.label} · 심각도 ${f.sev}`);
+    L.push(`   원문: ${f.src}`);
+    L.push(`   AI 글: ${f.aiv}`);
+    if (f.srcsent) L.push(`   근거(원문): ${f.srcsent}${f.evidence_ok ? '  ✓' : ''}`);
+    if (f.aisent) L.push(`   AI 문장: ${f.aisent}`);
+    L.push('');
+  });
+  return L.join('\n');
+}
+
+$('run').onclick = () => {
+  const s = $('src').value.trim(), a = $('ai').value.trim();
+  if (!s || !a){
+    $('result').innerHTML = '<div class="empty">원문과 AI 글을 <b>둘 다</b> 넣어 주세요.</div>';
+    return;
+  }
+  render(analyze(s, a));
+};
+
+$('runEval').onclick = () => {
+  const r = selfTest();
+  let rows = '';
+  r.rows.forEach(x => {
+    rows += `<tr><td>${x.id}</td><td>${esc(x.name)}</td><td>${x.exp}</td><td>${x.hit}</td>
+      <td>${x.exp - x.hit === 0 ? '<span class="ok-mark">0</span>' : (x.exp - x.hit)}</td>
+      <td>${x.extra === 0 ? '<span class="ok-mark">0</span>' : x.extra}</td></tr>`;
+  });
+  $('evalOut').innerHTML = `
+    <div class="sum">
+      <span class="pill ok">탐지율 ${(r.recall*100).toFixed(1)}% (${r.tp}/${r.total})</span>
+      <span class="pill ok">오탐 ${r.fp}건</span>
+      <span class="pill ${r.fp === 0 ? 'ok' : 'missing'}">정밀도 ${(r.precision*100).toFixed(1)}%</span>
+    </div>
+    <table><thead><tr><th>#</th><th>예제</th><th>정답(건)</th><th>탐지</th><th>미탐</th><th>추가지적</th></tr></thead>
+    <tbody>${rows}</tbody></table>
+    <p class="note" style="margin-top:12px">정답표는 사람이 직접 만들었고, 탐지는 “정답으로 적은 값이 결과에 실제로 나왔는가”로 셉니다.
+    추가지적은 정답표에 없던 지적으로, 틀렸다는 뜻은 아니지만 오탐으로 셉니다.</p>`;
+};
+
+window.__dt = {analyze, selfTest, extract, CASES};
+</script>
+</body>
+</html>

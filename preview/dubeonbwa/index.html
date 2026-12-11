@@ -288,7 +288,7 @@ function extract(text){
     add('percent', toNum(m[0].replace(/[^\d.]/g,'')), m[0], m.index, m.index+m[0].length);
   }
   // 전화번호
-  const rePhone = /\d{2,4}-\d{3,4}-\d{4}/g;
+  const rePhone = /\d{2,4}-\d{3,4}-\d{4}|\d{4}-\d{4}/g;
   while ((m = rePhone.exec(text))){
     add('phone', m[0].replace(/\D/g,''), m[0], m.index, m.index+m[0].length);
   }

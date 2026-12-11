@@ -206,6 +206,7 @@ function sentSpan(spans, idx){
   return spans[spans.length-1];
 }
 function toNum(s){ return parseFloat(String(s).replace(/,/g,'')); }
+function keyOf(f){ return f.kind === 'date' ? String(f.value).replace(/^\d{4}-/, '--') : String(f.value); }
 function canonMoney(v, unit){
   if (unit === '원') return Math.round(v);
   if (unit === '만원') return Math.round(v * 10000);
@@ -351,14 +352,14 @@ function analyze(src, ai){
       const sg = S.filter(f => f.kind === kind && f.anchor === anchor);
       const ag = A.filter(f => f.kind === kind && f.anchor === anchor);
       if (!ag.length) continue;
-      const sv = [...new Set(sg.map(f => f.value))].sort();
-      const av = [...new Set(ag.map(f => f.value))].sort();
+      const sv = [...new Set(sg.map(keyOf))].sort();
+      const av = [...new Set(ag.map(keyOf))].sort();
       const common = new Set(sv.filter(v => av.includes(v)));
       const sr = sv.filter(v => !common.has(v));
       const ar = av.filter(v => !common.has(v));
       for (let i = 0; i < Math.min(sr.length, ar.length); i++){
-        const sF = sg.find(f => f.value === sr[i]);
-        const aF = ag.find(f => f.value === ar[i]);
+        const sF = sg.find(f => keyOf(f) === sr[i]);
+        const aF = ag.find(f => keyOf(f) === ar[i]);
         out.push({type:'mismatch', kind, label:LABEL_KO[kind], src:sF.raw, aiv:aF.raw,
                   srcsent:sF.sent, aisent:aF.sent});
         S = S.filter(f => f !== sF); A = A.filter(f => f !== aF);
@@ -367,21 +368,21 @@ function analyze(src, ai){
   }
   // 3) 지어냄 / 누락
   const srcset = {}, aiset = {};
-  S.forEach(f => (srcset[f.kind] = srcset[f.kind] || new Set()).add(f.value));
-  A.forEach(f => (aiset[f.kind] = aiset[f.kind] || new Set()).add(f.value));
+  S.forEach(f => (srcset[f.kind] = srcset[f.kind] || new Set()).add(keyOf(f)));
+  A.forEach(f => (aiset[f.kind] = aiset[f.kind] || new Set()).add(keyOf(f)));
   const usedSrc = new Set(out.map(f => String(f.src)));
   const usedAi  = new Set(out.map(f => String(f.aiv)));
   const fab = [], miss = [];
   for (const f of A){
     if (!['money','date','time','percent','qty','phone','entity'].includes(f.kind)) continue;
-    if ((srcset[f.kind] || new Set()).has(f.value)) continue;
+    if ((srcset[f.kind] || new Set()).has(keyOf(f))) continue;
     if (usedAi.has(f.raw)) continue;
     usedAi.add(f.raw); fab.push(f);
   }
   const seenCondSent = new Set();
   for (const f of S){
     if (!MISSING_KINDS.includes(f.kind)) continue;
-    if ((aiset[f.kind] || new Set()).has(f.value)) continue;
+    if ((aiset[f.kind] || new Set()).has(keyOf(f))) continue;
     if (usedSrc.has(f.raw)) continue;
     if (f.kind === 'cond'){ if (!MISSING_COND.includes(f.value)) continue; }
     if (f.kind === 'cond' || f.kind === 'term'){

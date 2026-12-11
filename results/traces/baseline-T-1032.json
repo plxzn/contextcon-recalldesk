@@ -1,0 +1,27 @@
+{
+ "ticket_id": "T-1032",
+ "mode": "baseline",
+ "steps": 3,
+ "prompt_tokens": 11033,
+ "completion_tokens": 207,
+ "latency_ms": 2.9,
+ "tool_calls": 0,
+ "context_items": 20,
+ "route": "escalate",
+ "confidence": 0.197,
+ "reused_from": null,
+ "promoted": false,
+ "escalated": true,
+ "citations": [
+  "08-dashboard-latency"
+ ],
+ "answer": "What is happening: Dashboard takes 20 seconds is a known pattern for this platform.\nSteps:\n1. warm the cache with the scheduled report, or retry once after 30 s\n2. ## Escalate when\n3. - A single query on a 7-day range with under 20 series takes more than 10 s\n4. query id and route to the data platform queue\nHow to confirm: run the check in the last step and look for a fresh heartbeat or a successful status in the console.\nSource: 08-dashboard-latency.\nIf the check fails, reply here and we escalate with the details already collected.",
+ "pass": 1,
+ "quality": 30.0,
+ "gold_route": "resolve",
+ "gold_cause": "DSH-C1",
+ "family": "DSH",
+ "language": "en",
+ "repeat_of": null,
+ "expected_reuse": null
+}

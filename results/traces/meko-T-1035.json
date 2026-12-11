@@ -1,0 +1,27 @@
+{
+ "ticket_id": "T-1035",
+ "mode": "meko",
+ "steps": 3,
+ "prompt_tokens": 3553,
+ "completion_tokens": 239,
+ "latency_ms": 2828.3,
+ "tool_calls": 362,
+ "context_items": 18,
+ "route": "escalate",
+ "confidence": 0.042,
+ "reused_from": null,
+ "promoted": false,
+ "escalated": true,
+ "citations": [
+  "4268903b6897898dd597af9637b463cf"
+ ],
+ "answer": "What is happening: 어제부터 게이트웨이 데이터가 안 올라옵니다 is a known pattern for this platform.\nSteps:\n1. Vendor defect in GX-200 agent 4.7.x keepalive compression\n2. Set agent.keepalive.compress=false in the gateway profile, restart the collector, then upgrade the agent to 4.8.2 in the next maintenance window\n3. (ticket T-1006, verified by Support lead J\n4. Park on 2026-11-19; condition: Only GX-200 on agent 4.7.x\n5. Other models keep compression on.)\nHow to confirm: run the check in the last step and look for a fresh heartbeat or a successful status in the console.\nSource: 4268903b6897898dd597af9637b463cf.\nIf the check fails, reply here and we escalate with the details already collected.",
+ "pass": 1,
+ "quality": 55.0,
+ "gold_route": "resolve",
+ "gold_cause": "ING-C1",
+ "family": "ING",
+ "language": "ko",
+ "repeat_of": "T-1001",
+ "expected_reuse": null
+}

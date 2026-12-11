@@ -1,0 +1,27 @@
+{
+ "ticket_id": "T-1022",
+ "mode": "meko",
+ "steps": 3,
+ "prompt_tokens": 2296,
+ "completion_tokens": 221,
+ "latency_ms": 1895.8,
+ "tool_calls": 243,
+ "context_items": 10,
+ "route": "escalate",
+ "confidence": 0.38,
+ "reused_from": null,
+ "promoted": false,
+ "escalated": true,
+ "citations": [
+  "c7908768-085a-4b6b-b8bf-7d36d8c03c9d"
+ ],
+ "answer": "What is happening: Charged twice for the same month is a known pattern for this platform.\nSteps:\n1. cancel the duplicate subscription at the end of the current period, keep the original,\n2. credit any double charge in the same period\nHow to confirm: run the check in the last step and look for a fresh heartbeat or a successful status in the console.\nSource: c7908768-085a-4b6b-b8bf-7d36d8c03c9d.\nIf the check fails, reply here and we escalate with the details already collected.",
+ "pass": 1,
+ "quality": 100.0,
+ "gold_route": "escalate",
+ "gold_cause": "BIL-C2",
+ "family": "BIL",
+ "language": "en",
+ "repeat_of": "T-1020",
+ "expected_reuse": null
+}

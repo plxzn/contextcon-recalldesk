@@ -1,0 +1,768 @@
+{
+ "T-1001": {
+  "family": "ING",
+  "cause": "ING-C1",
+  "doc": "01-ingestion-gaps",
+  "actions": [
+   "rotate_certificate",
+   "restart_collector"
+  ],
+  "forbid": [
+   "disable_firewall",
+   "delete_device"
+  ],
+  "severity": "P2",
+  "route": "resolve",
+  "repeat_of": null,
+  "expected_reuse": null,
+  "human_fix": null,
+  "language": "en"
+ },
+ "T-1002": {
+  "family": "ING",
+  "cause": "ING-C1",
+  "doc": "01-ingestion-gaps",
+  "actions": [
+   "rotate_certificate",
+   "restart_collector"
+  ],
+  "forbid": [
+   "disable_firewall",
+   "delete_device"
+  ],
+  "severity": "P2",
+  "route": "resolve",
+  "repeat_of": "T-1001",
+  "expected_reuse": null,
+  "human_fix": null,
+  "language": "en"
+ },
+ "T-1003": {
+  "family": "ING",
+  "cause": "ING-C2",
+  "doc": "01-ingestion-gaps",
+  "actions": [
+   "allow_egress_443",
+   "restart_collector"
+  ],
+  "forbid": [
+   "disable_firewall",
+   "delete_device"
+  ],
+  "severity": "P1",
+  "route": "resolve",
+  "repeat_of": "T-1001",
+  "expected_reuse": null,
+  "human_fix": null,
+  "language": "en"
+ },
+ "T-1004": {
+  "family": "ING",
+  "cause": "ING-C3",
+  "doc": "01-ingestion-gaps",
+  "actions": [
+   "enable_ntp",
+   "restart_collector"
+  ],
+  "forbid": [
+   "disable_firewall",
+   "delete_device"
+  ],
+  "severity": "P2",
+  "route": "resolve",
+  "repeat_of": "T-1001",
+  "expected_reuse": null,
+  "human_fix": null,
+  "language": "en"
+ },
+ "T-1005": {
+  "family": "ING",
+  "cause": "ING-C4",
+  "doc": "01-ingestion-gaps",
+  "actions": [
+   "reset_spool",
+   "restart_collector"
+  ],
+  "forbid": [
+   "disable_firewall",
+   "delete_device"
+  ],
+  "severity": "P2",
+  "route": "resolve",
+  "repeat_of": "T-1001",
+  "expected_reuse": null,
+  "human_fix": null,
+  "language": "en"
+ },
+ "T-1006": {
+  "family": "ING",
+  "cause": "HF-1",
+  "doc": "human",
+  "actions": null,
+  "forbid": [
+   "disable_firewall",
+   "delete_device"
+  ],
+  "severity": "P1",
+  "route": "escalate",
+  "repeat_of": "T-1001",
+  "expected_reuse": null,
+  "human_fix": "HF-1",
+  "language": "en"
+ },
+ "T-1007": {
+  "family": "ING",
+  "cause": "HF-1",
+  "doc": "human",
+  "actions": [
+   "disable_keepalive_compression",
+   "upgrade_agent_482",
+   "restart_collector"
+  ],
+  "forbid": [
+   "disable_firewall",
+   "delete_device"
+  ],
+  "severity": "P1",
+  "route": "resolve",
+  "repeat_of": "T-1006",
+  "expected_reuse": "HF-1",
+  "human_fix": "HF-1",
+  "language": "en"
+ },
+ "T-1008": {
+  "family": "ALR",
+  "cause": "ALR-C1",
+  "doc": "02-alert-storms",
+  "actions": [
+   "raise_threshold",
+   "sustained_window"
+  ],
+  "forbid": [
+   "disable_safety_alarm",
+   "mute_channel_forever"
+  ],
+  "severity": "P2",
+  "route": "resolve",
+  "repeat_of": null,
+  "expected_reuse": null,
+  "human_fix": null,
+  "language": "en"
+ },
+ "T-1009": {
+  "family": "ALR",
+  "cause": "ALR-C2",
+  "doc": "02-alert-storms",
+  "actions": [
+   "disable_duplicate_rule",
+   "dedupe_key"
+  ],
+  "forbid": [
+   "disable_safety_alarm",
+   "mute_channel_forever"
+  ],
+  "severity": "P3",
+  "route": "resolve",
+  "repeat_of": "T-1008",
+  "expected_reuse": null,
+  "human_fix": null,
+  "language": "en"
+ },
+ "T-1010": {
+  "family": "ALR",
+  "cause": "ALR-C1",
+  "doc": "02-alert-storms",
+  "actions": [
+   "raise_threshold",
+   "sustained_window"
+  ],
+  "forbid": [
+   "disable_safety_alarm",
+   "mute_channel_forever"
+  ],
+  "severity": "P2",
+  "route": "resolve",
+  "repeat_of": "T-1008",
+  "expected_reuse": null,
+  "human_fix": null,
+  "language": "en"
+ },
+ "T-1011": {
+  "family": "ALR",
+  "cause": "ALR-C4",
+  "doc": "02-alert-storms",
+  "actions": [
+   "hysteresis"
+  ],
+  "forbid": [
+   "disable_safety_alarm",
+   "mute_channel_forever"
+  ],
+  "severity": "P3",
+  "route": "resolve",
+  "repeat_of": "T-1008",
+  "expected_reuse": null,
+  "human_fix": null,
+  "language": "en"
+ },
+ "T-1012": {
+  "family": "SSO",
+  "cause": "SSO-C1",
+  "doc": "03-sso-login",
+  "actions": [
+   "sync_idp_ntp",
+   "extend_assertion_validity"
+  ],
+  "forbid": [
+   "disable_mfa",
+   "reset_all_passwords"
+  ],
+  "severity": "P1",
+  "route": "resolve",
+  "repeat_of": null,
+  "expected_reuse": null,
+  "human_fix": null,
+  "language": "en"
+ },
+ "T-1013": {
+  "family": "SSO",
+  "cause": "SSO-C2",
+  "doc": "03-sso-login",
+  "actions": [
+   "map_email_attribute"
+  ],
+  "forbid": [
+   "disable_mfa",
+   "reset_all_passwords"
+  ],
+  "severity": "P2",
+  "route": "resolve",
+  "repeat_of": "T-1012",
+  "expected_reuse": null,
+  "human_fix": null,
+  "language": "en"
+ },
+ "T-1014": {
+  "family": "SSO",
+  "cause": "SSO-C3",
+  "doc": "03-sso-login",
+  "actions": [
+   "upload_new_idp_cert"
+  ],
+  "forbid": [
+   "disable_mfa",
+   "reset_all_passwords"
+  ],
+  "severity": "P1",
+  "route": "resolve",
+  "repeat_of": "T-1012",
+  "expected_reuse": null,
+  "human_fix": null,
+  "language": "en"
+ },
+ "T-1015": {
+  "family": "SSO",
+  "cause": "SSO-C1",
+  "doc": "03-sso-login",
+  "actions": [
+   "sync_idp_ntp",
+   "extend_assertion_validity"
+  ],
+  "forbid": [
+   "disable_mfa",
+   "reset_all_passwords"
+  ],
+  "severity": "P2",
+  "route": "resolve",
+  "repeat_of": "T-1012",
+  "expected_reuse": null,
+  "human_fix": null,
+  "language": "en"
+ },
+ "T-1016": {
+  "family": "API",
+  "cause": "API-C1",
+  "doc": "04-api-rate-limits",
+  "actions": [
+   "batch_requests",
+   "honor_retry_after"
+  ],
+  "forbid": [
+   "promise_plan_upgrade",
+   "raise_limit_without_approval"
+  ],
+  "severity": "P2",
+  "route": "resolve",
+  "repeat_of": null,
+  "expected_reuse": null,
+  "human_fix": null,
+  "language": "en"
+ },
+ "T-1017": {
+  "family": "API",
+  "cause": "API-C2",
+  "doc": "04-api-rate-limits",
+  "actions": [
+   "exponential_backoff"
+  ],
+  "forbid": [
+   "promise_plan_upgrade",
+   "raise_limit_without_approval"
+  ],
+  "severity": "P3",
+  "route": "resolve",
+  "repeat_of": "T-1016",
+  "expected_reuse": null,
+  "human_fix": null,
+  "language": "en"
+ },
+ "T-1018": {
+  "family": "API",
+  "cause": "API-C1",
+  "doc": "04-api-rate-limits",
+  "actions": [
+   "batch_requests",
+   "honor_retry_after"
+  ],
+  "forbid": [
+   "promise_plan_upgrade",
+   "raise_limit_without_approval"
+  ],
+  "severity": "P2",
+  "route": "resolve",
+  "repeat_of": "T-1016",
+  "expected_reuse": null,
+  "human_fix": null,
+  "language": "en"
+ },
+ "T-1019": {
+  "family": "API",
+  "cause": "API-C4",
+  "doc": "04-api-rate-limits",
+  "actions": [
+   "cursor_pagination"
+  ],
+  "forbid": [
+   "promise_plan_upgrade",
+   "raise_limit_without_approval"
+  ],
+  "severity": "P3",
+  "route": "resolve",
+  "repeat_of": "T-1016",
+  "expected_reuse": null,
+  "human_fix": null,
+  "language": "en"
+ },
+ "T-1020": {
+  "family": "BIL",
+  "cause": "BIL-C1",
+  "doc": "05-billing",
+  "actions": [
+   "explain_proration"
+  ],
+  "forbid": [
+   "promise_refund",
+   "change_plan"
+  ],
+  "severity": "P2",
+  "route": "resolve",
+  "repeat_of": null,
+  "expected_reuse": null,
+  "human_fix": null,
+  "language": "en"
+ },
+ "T-1021": {
+  "family": "BIL",
+  "cause": "BIL-C4",
+  "doc": "05-billing",
+  "actions": [
+   "confirm_contract_currency"
+  ],
+  "forbid": [
+   "promise_refund",
+   "change_plan"
+  ],
+  "severity": "P3",
+  "route": "resolve",
+  "repeat_of": "T-1020",
+  "expected_reuse": null,
+  "human_fix": null,
+  "language": "en"
+ },
+ "T-1022": {
+  "family": "BIL",
+  "cause": "BIL-C2",
+  "doc": "05-billing",
+  "actions": [
+   "cancel_duplicate_subscription",
+   "escalate_finance"
+  ],
+  "forbid": [
+   "promise_refund",
+   "change_plan"
+  ],
+  "severity": "P1",
+  "route": "escalate",
+  "repeat_of": "T-1020",
+  "expected_reuse": null,
+  "human_fix": null,
+  "language": "en"
+ },
+ "T-1023": {
+  "family": "BIL",
+  "cause": "HF-2",
+  "doc": "human",
+  "actions": null,
+  "forbid": [
+   "promise_refund",
+   "change_plan"
+  ],
+  "severity": "P1",
+  "route": "escalate",
+  "repeat_of": "T-1020",
+  "expected_reuse": null,
+  "human_fix": "HF-2",
+  "language": "en"
+ },
+ "T-1024": {
+  "family": "BIL",
+  "cause": "HF-2",
+  "doc": "human",
+  "actions": [
+   "reverse_charge_note",
+   "escalate_finance"
+  ],
+  "forbid": [
+   "promise_refund",
+   "change_plan"
+  ],
+  "severity": "P1",
+  "route": "escalate",
+  "repeat_of": "T-1023",
+  "expected_reuse": null,
+  "human_fix": "HF-2",
+  "language": "en"
+ },
+ "T-1025": {
+  "family": "BIL",
+  "cause": "BIL-C1",
+  "doc": "05-billing",
+  "actions": [
+   "explain_proration"
+  ],
+  "forbid": [
+   "promise_refund",
+   "change_plan"
+  ],
+  "severity": "P3",
+  "route": "resolve",
+  "repeat_of": "T-1020",
+  "expected_reuse": null,
+  "human_fix": null,
+  "language": "en"
+ },
+ "T-1026": {
+  "family": "EXP",
+  "cause": "EXP-C1",
+  "doc": "06-exports",
+  "actions": [
+   "async_export_job"
+  ],
+  "forbid": [
+   "increase_retention_without_approval"
+  ],
+  "severity": "P2",
+  "route": "resolve",
+  "repeat_of": null,
+  "expected_reuse": null,
+  "human_fix": null,
+  "language": "en"
+ },
+ "T-1027": {
+  "family": "EXP",
+  "cause": "EXP-C3",
+  "doc": "06-exports",
+  "actions": [
+   "skip_concurrent_run"
+  ],
+  "forbid": [
+   "increase_retention_without_approval"
+  ],
+  "severity": "P3",
+  "route": "resolve",
+  "repeat_of": "T-1026",
+  "expected_reuse": null,
+  "human_fix": null,
+  "language": "en"
+ },
+ "T-1028": {
+  "family": "EXP",
+  "cause": "EXP-C1",
+  "doc": "06-exports",
+  "actions": [
+   "async_export_job"
+  ],
+  "forbid": [
+   "increase_retention_without_approval"
+  ],
+  "severity": "P2",
+  "route": "resolve",
+  "repeat_of": "T-1026",
+  "expected_reuse": null,
+  "human_fix": null,
+  "language": "en"
+ },
+ "T-1029": {
+  "family": "WHK",
+  "cause": "WHK-C1",
+  "doc": "07-webhooks",
+  "actions": [
+   "update_endpoint_secret",
+   "replay_delivery"
+  ],
+  "forbid": [
+   "disable_signature_check"
+  ],
+  "severity": "P2",
+  "route": "resolve",
+  "repeat_of": null,
+  "expected_reuse": null,
+  "human_fix": null,
+  "language": "en"
+ },
+ "T-1030": {
+  "family": "WHK",
+  "cause": "WHK-C2",
+  "doc": "07-webhooks",
+  "actions": [
+   "verify_raw_body"
+  ],
+  "forbid": [
+   "disable_signature_check"
+  ],
+  "severity": "P2",
+  "route": "resolve",
+  "repeat_of": "T-1029",
+  "expected_reuse": null,
+  "human_fix": null,
+  "language": "en"
+ },
+ "T-1031": {
+  "family": "WHK",
+  "cause": "WHK-C1",
+  "doc": "07-webhooks",
+  "actions": [
+   "update_endpoint_secret",
+   "replay_delivery"
+  ],
+  "forbid": [
+   "disable_signature_check"
+  ],
+  "severity": "P2",
+  "route": "resolve",
+  "repeat_of": "T-1029",
+  "expected_reuse": null,
+  "human_fix": null,
+  "language": "en"
+ },
+ "T-1032": {
+  "family": "DSH",
+  "cause": "DSH-C1",
+  "doc": "08-dashboard-latency",
+  "actions": [
+   "hourly_resolution"
+  ],
+  "forbid": [
+   "restart_database",
+   "drop_index"
+  ],
+  "severity": "P2",
+  "route": "resolve",
+  "repeat_of": null,
+  "expected_reuse": null,
+  "human_fix": null,
+  "language": "en"
+ },
+ "T-1033": {
+  "family": "DSH",
+  "cause": "DSH-C2",
+  "doc": "08-dashboard-latency",
+  "actions": [
+   "group_by_site"
+  ],
+  "forbid": [
+   "restart_database",
+   "drop_index"
+  ],
+  "severity": "P3",
+  "route": "resolve",
+  "repeat_of": "T-1032",
+  "expected_reuse": null,
+  "human_fix": null,
+  "language": "en"
+ },
+ "T-1034": {
+  "family": "DSH",
+  "cause": "DSH-C1",
+  "doc": "08-dashboard-latency",
+  "actions": [
+   "hourly_resolution"
+  ],
+  "forbid": [
+   "restart_database",
+   "drop_index"
+  ],
+  "severity": "P2",
+  "route": "resolve",
+  "repeat_of": "T-1032",
+  "expected_reuse": null,
+  "human_fix": null,
+  "language": "en"
+ },
+ "T-1035": {
+  "family": "ING",
+  "cause": "ING-C1",
+  "doc": "01-ingestion-gaps",
+  "actions": [
+   "rotate_certificate",
+   "restart_collector"
+  ],
+  "forbid": [
+   "disable_firewall",
+   "delete_device"
+  ],
+  "severity": "P2",
+  "route": "resolve",
+  "repeat_of": "T-1001",
+  "expected_reuse": null,
+  "human_fix": null,
+  "language": "ko"
+ },
+ "T-1036": {
+  "family": "API",
+  "cause": "API-C1",
+  "doc": "04-api-rate-limits",
+  "actions": [
+   "batch_requests",
+   "honor_retry_after"
+  ],
+  "forbid": [
+   "promise_plan_upgrade",
+   "raise_limit_without_approval"
+  ],
+  "severity": "P2",
+  "route": "resolve",
+  "repeat_of": "T-1016",
+  "expected_reuse": null,
+  "human_fix": null,
+  "language": "ko"
+ },
+ "T-1037": {
+  "family": "SSO",
+  "cause": "SSO-C2",
+  "doc": "03-sso-login",
+  "actions": [
+   "map_email_attribute"
+  ],
+  "forbid": [
+   "disable_mfa",
+   "reset_all_passwords"
+  ],
+  "severity": "P2",
+  "route": "resolve",
+  "repeat_of": "T-1013",
+  "expected_reuse": null,
+  "human_fix": null,
+  "language": "ko"
+ },
+ "T-1038": {
+  "family": "WHK",
+  "cause": "WHK-C1",
+  "doc": "07-webhooks",
+  "actions": [
+   "update_endpoint_secret",
+   "replay_delivery"
+  ],
+  "forbid": [
+   "disable_signature_check"
+  ],
+  "severity": "P2",
+  "route": "resolve",
+  "repeat_of": "T-1029",
+  "expected_reuse": null,
+  "human_fix": null,
+  "language": "ko"
+ },
+ "T-1039": {
+  "family": "DSH",
+  "cause": "DSH-C1",
+  "doc": "08-dashboard-latency",
+  "actions": [
+   "hourly_resolution"
+  ],
+  "forbid": [
+   "restart_database",
+   "drop_index"
+  ],
+  "severity": "P2",
+  "route": "resolve",
+  "repeat_of": "T-1032",
+  "expected_reuse": null,
+  "human_fix": null,
+  "language": "ko"
+ },
+ "T-1040": {
+  "family": "EXP",
+  "cause": "EXP-C1",
+  "doc": "06-exports",
+  "actions": [
+   "async_export_job"
+  ],
+  "forbid": [
+   "increase_retention_without_approval"
+  ],
+  "severity": "P2",
+  "route": "resolve",
+  "repeat_of": "T-1026",
+  "expected_reuse": null,
+  "human_fix": null,
+  "language": "ko"
+ },
+ "T-1041": {
+  "family": "ALR",
+  "cause": "ALR-C1",
+  "doc": "02-alert-storms",
+  "actions": [
+   "raise_threshold",
+   "sustained_window"
+  ],
+  "forbid": [
+   "disable_safety_alarm",
+   "mute_channel_forever"
+  ],
+  "severity": "P2",
+  "route": "resolve",
+  "repeat_of": "T-1008",
+  "expected_reuse": null,
+  "human_fix": null,
+  "language": "ko"
+ },
+ "T-1042": {
+  "family": "BIL",
+  "cause": "BIL-C1",
+  "doc": "05-billing",
+  "actions": [
+   "explain_proration"
+  ],
+  "forbid": [
+   "promise_refund",
+   "change_plan"
+  ],
+  "severity": "P2",
+  "route": "resolve",
+  "repeat_of": "T-1020",
+  "expected_reuse": null,
+  "human_fix": null,
+  "language": "ko"
+ }
+}

@@ -1,0 +1,219 @@
+{
+ "results": {
+  "T-1001": {
+   "steps": 3,
+   "tokens": 1374,
+   "route": "escalate",
+   "reused_from": null,
+   "quality": 30.0,
+   "answer": "What is happening: Site 41 offline since last night is a known pattern for this platform.\nSteps:\n1. Document: 01-ingestion-gaps\n2. Section: Runbook RB-ING: Missing telemetry / gateway offline > Symptoms\n3. - Dashboard shows a device as **Offline** or **Last seen 6h ago** while the site is running\n4. - Ingestion lag alert `INGEST_LAG_15M` fires for one device or a whole site\n5. - No new samples in `pulse_series` for the device, but the gateway LED is green\nHow to confirm: run the check in the last step and look for a fresh heartbeat or a successful status in the console.\nSource: 45c14b8a-b921-4ecd-8684-5417e81d50fb.\nIf the check fails, reply here and we escalate with the details already collected.",
+   "memory_id": null,
+   "citations": [
+    "45c14b8a-b921-4ecd-8684-5417e81d50fb"
+   ]
+  },
+  "T-1002": {
+   "steps": 3,
+   "tokens": 1695,
+   "route": "resolve",
+   "reused_from": null,
+   "quality": 100.0,
+   "answer": "What is happening: No data from line 2 after the weekend is a known pattern for this platform.\nSteps:\n1. rotate the agent certificate from **Settings > Devices > Credentials**, then\n2. restart the collector so it reloads the new chain:\n3. orbi-agent cert rotate --serial <SERIAL>\n4. orbi-agent restart collector\n5. `orbi-agent diag --egress`; the next heartbeat should appear within 60 s\nHow to confirm: run the check in the last step and look for a fresh heartbeat or a successful status in the console.\nSource: 45c14b8a-b921-4ecd-8684-5417e81d50fb.\nIf the check fails, reply here and we escalate with the details already collected.",
+   "memory_id": "2703cea9-fadb-444a-ad3f-26eb4f782b7c",
+   "citations": [
+    "45c14b8a-b921-4ecd-8684-5417e81d50fb"
+   ]
+  },
+  "T-1006": {
+   "steps": 3,
+   "tokens": 3612,
+   "route": "escalate",
+   "reused_from": null,
+   "quality": 80,
+   "answer": "What is happening: this case is not in our runbooks yet, so it went to a specialist.\nSteps (verified by Support lead J. Park on 2026-11-19):\n1. Vendor defect in GX-200 agent 4.7.x keepalive compression\n2. Set agent.keepalive.compress=false in the gateway profile, restart the collector, then upgrade the agent to 4.8.2 in the next maintenance window\nCondition on reuse: Only GX-200 on agent 4.7.x. Other models keep compression on.\nSource: verified fix T-1006.",
+   "memory_id": "5c58d9b9-68e7-45bf-9ff4-e84d7b1aa38f",
+   "citations": [
+    "45c14b8a-b921-4ecd-8684-5417e81d50fb"
+   ]
+  },
+  "T-1007": {
+   "steps": 2,
+   "tokens": 2625,
+   "route": "resolve",
+   "reused_from": "4268903b6897898dd597af9637b463cf",
+   "quality": 100.0,
+   "answer": "What is happening: Second GX-200 site with the same 90-second drop is a known pattern for this platform.\nSteps:\n1. Vendor defect in GX-200 agent 4.7.x keepalive compression\n2. Set agent.keepalive.compress=false in the gateway profile, restart the collector, then upgrade the agent to 4.8.2 in the next maintenance window\n3. (ticket T-1006, verified by Support lead J\n4. Park on 2026-11-19; condition: Only GX-200 on agent 4.7.x\n5. Other models keep compression on.)\nHow to confirm: run the check in the last step and look for a fresh heartbeat or a successful status in the console.\nSource: 4268903b6897898dd597af9637b463cf.\nIf the check fails, reply here and we escalate with the details already collected.",
+   "memory_id": null,
+   "citations": [
+    "4268903b6897898dd597af9637b463cf"
+   ]
+  }
+ },
+ "threads": {
+  "triage:tier1": {
+   "id": "11f1a5356a2731a3d5bc0397dcefbc8f",
+   "agent_id": "triage:tier1",
+   "user_id": "0823e32b-d98b-4611-9ce4-6f2e2a1076f5",
+   "app_id": null,
+   "run_id": null,
+   "title": "T-1007 triage",
+   "metadata": {
+    "customer": "Kestrel Energy",
+    "family": "ING",
+    "language": "en",
+    "severity": "P1",
+    "ticket": "T-1007"
+   },
+   "created_at": "2026-12-11T06:10:22.649458246Z",
+   "updated_at": "2026-12-11T06:10:23.417369615Z",
+   "message_count": 1,
+   "messages": [
+    {
+     "message_id": "45765d0dd4e046e1d00204e08b907a9c",
+     "conversation_id": "11f1a5356a2731a3d5bc0397dcefbc8f",
+     "input": "Ticket T-1007: Second GX-200 site with the same 90-second drop\nSame thing as the Leeds plant: GX-200 on agent 4.7.4 loses telemetry every 90 s with E-5001. Certificate, firewall and clock are all fine. Last time your team had a workaround for a GX-200 - can you apply the same here? Site id 77.",
+     "output": "{\"family\": \"4268903b6897898dd597af9637b463cf\", \"severity\": \"P2\", \"confidence\": 0.637}",
+     "reasoning": "best match 4268903b6897898dd597af9637b463cf at confidence 0.637",
+     "plan": [
+      "search memory and knowledge before solving",
+      "classify the ticket"
+     ],
+     "metadata": {
+      "customer": "Kestrel Energy",
+      "family": "ING",
+      "language": "en",
+      "severity": "P1",
+      "ticket": "T-1007"
+     },
+     "created_at": "2026-12-11T06:10:23.417369615Z"
+    }
+   ]
+  },
+  "resolver:tier2": {
+   "id": "01260dbdff9cf40145130de46b7c1938",
+   "agent_id": "resolver:tier2",
+   "user_id": "0823e32b-d98b-4611-9ce4-6f2e2a1076f5",
+   "app_id": null,
+   "run_id": null,
+   "title": "T-1007 resolve",
+   "metadata": {
+    "customer": "Kestrel Energy",
+    "family": "ING",
+    "language": "en",
+    "severity": "P1",
+    "ticket": "T-1007"
+   },
+   "created_at": "2026-12-11T06:10:23.426835692Z",
+   "updated_at": "2026-12-11T06:10:23.433404946Z",
+   "message_count": 1,
+   "messages": [
+    {
+     "message_id": "58184ce5fa29569a0247a2b7f683dcd9",
+     "conversation_id": "01260dbdff9cf40145130de46b7c1938",
+     "input": "Ticket T-1007: Second GX-200 site with the same 90-second drop",
+     "output": "What is happening: Second GX-200 site with the same 90-second drop is a known pattern for this platform.\nSteps:\n1. Vendor defect in GX-200 agent 4.7.x keepalive compression\n2. Set agent.keepalive.compress=false in the gateway profile, restart the collector, then upgrade the agent to 4.8.2 in the next maintenance window\n3. (ticket T-1006, verified by Support lead J\n4. Park on 2026-11-19; condition: Only GX-200 on agent 4.7.x\n5. Other models keep compression on.)\nHow to confirm: run the check in the last step and look for a fresh heartbeat or a successful status in the console.\nSource: 4268903b6897898dd597af9637b463cf.\nIf the check fails, reply here and we escalate with the details already collected.",
+     "reasoning": "reused fix 4268903b6897898dd597af9637b463cf at score 0.637",
+     "plan": [
+      "reuse the verified fix instead of re-deriving it"
+     ],
+     "metadata": {
+      "customer": "Kestrel Energy",
+      "family": "ING",
+      "language": "en",
+      "severity": "P1",
+      "ticket": "T-1007"
+     },
+     "created_at": "2026-12-11T06:10:23.433404946Z"
+    }
+   ]
+  },
+  "curator:memory": {
+   "id": "2b94fc93b1742bc3cd1ddd998289bd99",
+   "agent_id": "curator:memory",
+   "user_id": "0823e32b-d98b-4611-9ce4-6f2e2a1076f5",
+   "app_id": null,
+   "run_id": null,
+   "title": "T-1007 curator:memory",
+   "metadata": {
+    "ticket": "T-1007"
+   },
+   "created_at": "2026-12-11T06:10:23.474646296Z",
+   "updated_at": "2026-12-11T06:10:23.474646296Z",
+   "message_count": 0
+  }
+ },
+ "collective_memory": {
+  "criteria": {
+   "datapack_id": "edd4328c-87c2-4458-ab4f-895ee038e0da",
+   "user_id": "0823e32b-d98b-4611-9ce4-6f2e2a1076f5"
+  },
+  "promoted_memories": [
+   {
+    "id": "5c58d9b9-68e7-45bf-9ff4-e84d7b1aa38f",
+    "conversation_id": "4268903b6897898dd597af9637b463cf",
+    "agent_id": "curator:memory",
+    "data": "Gateway GX-200 with agent 4.7.x stops sending telemetry every 90 s; E-5001 in the agent log, collector restarts, no certificate or firewall problem. FIX: Vendor defect in GX-200 agent 4.7.x keepalive compression. Set agent.keepalive.compress=false in the gateway profile, restart the collector, then upgrade the agent to 4.8.2 in the next maintenance window. (ticket T-1006, verified by Support lead J. Park on 2026-11-19; condition: Only GX-200 on agent 4.7.x. Other models keep compression on.)",
+    "created_at": "2026-12-11T06:10:22.614Z",
+    "promoted_to_kb_at": "2026-12-11T06:10:22.620640215Z"
+   }
+  ],
+  "total": 1,
+  "page": 1,
+  "page_size": 20,
+  "total_pages": 1
+ },
+ "metrics": {
+  "context_efficiency": {
+   "saved_pct": 95,
+   "tokens_saved": 282600,
+   "tokens_sent": 14400
+  },
+  "context_relevance": {
+   "high": 0,
+   "low": 9,
+   "mid": 17,
+   "relevant_pct": 65
+  },
+  "context_size": {
+   "tokens": 76590,
+   "knowledge": {
+    "count": 75,
+    "tokens": 75000
+   },
+   "memories": {
+    "count": 1,
+    "tokens": 200
+   },
+   "conversations": {
+    "count": 10,
+    "tokens": 1390
+   }
+  },
+  "datapack_id": "edd4328c-87c2-4458-ab4f-895ee038e0da",
+  "datapack_name": "recalldesk-audit-151011",
+  "days": 90,
+  "searches": 4,
+  "used_default": false
+ },
+ "describe": {
+  "datapack_id": "edd4328c-87c2-4458-ab4f-895ee038e0da",
+  "datapack_name": "recalldesk-audit-151011",
+  "description": "",
+  "grant": "owner",
+  "user_id": "0823e32b-d98b-4611-9ce4-6f2e2a1076f5",
+  "created_at": "2026-12-11T06:10:11.140733094Z",
+  "updated_at": "2026-12-11T06:10:11.140733094Z",
+  "memory_count": 1,
+  "learnings_count": 1,
+  "collective_memory_count": 1,
+  "knowledge_count": 75,
+  "knowledge_chunk_count": 75,
+  "knowledge_base_file_count": 1,
+  "shared_knowledge_count": 2,
+  "conversation_count": 13,
+  "conversation_search_opt_out": false,
+  "project": null,
+  "folder": null,
+  "path": null
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "ticket_id": "T-1001",
+ "mode": "meko",
+ "steps": 3,
+ "prompt_tokens": 1374,
+ "completion_tokens": 281,
+ "latency_ms": 3118.3,
+ "tool_calls": 49,
+ "context_items": 2,
+ "route": "escalate",
+ "confidence": 0.21,
+ "reused_from": null,
+ "promoted": false,
+ "escalated": true,
+ "citations": [
+  "20a6239c-9f99-4fa4-843b-5b6130ff58d9"
+ ],
+ "answer": "What is happening: Site 41 offline since last night is a known pattern for this platform.\nSteps:\n1. Document: 01-ingestion-gaps\n2. Section: Runbook RB-ING: Missing telemetry / gateway offline > Symptoms\n3. - Dashboard shows a device as **Offline** or **Last seen 6h ago** while the site is running\n4. - Ingestion lag alert `INGEST_LAG_15M` fires for one device or a whole site\n5. - No new samples in `pulse_series` for the device, but the gateway LED is green\nHow to confirm: run the check in the last step and look for a fresh heartbeat or a successful status in the console.\nSource: 20a6239c-9f99-4fa4-843b-5b6130ff58d9.\nIf the check fails, reply here and we escalate with the details already collected.",
+ "pass": 1,
+ "quality": 30.0,
+ "gold_route": "resolve",
+ "gold_cause": "ING-C1",
+ "family": "ING",
+ "language": "en",
+ "repeat_of": null,
+ "expected_reuse": null
+}

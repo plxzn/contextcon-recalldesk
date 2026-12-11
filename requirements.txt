@@ -1,0 +1,4 @@
+requests>=2.31
+tiktoken>=0.7          # exact prompt-token counts (falls back to len/4 if unavailable)
+matplotlib>=3.7        # figures for the report
+Pillow>=10.0           # video frames and the deck

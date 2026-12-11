@@ -1,0 +1,27 @@
+{
+ "ticket_id": "T-1006",
+ "mode": "baseline",
+ "steps": 3,
+ "prompt_tokens": 11198,
+ "completion_tokens": 280,
+ "latency_ms": 3.6,
+ "tool_calls": 0,
+ "context_items": 20,
+ "route": "escalate",
+ "confidence": 0.198,
+ "reused_from": null,
+ "promoted": true,
+ "escalated": true,
+ "citations": [
+  "01-ingestion-gaps"
+ ],
+ "answer": "What is happening: this case is not in our runbooks yet, so it went to a specialist.\nSteps (verified by Support lead J. Park on 2026-11-19):\n1. Vendor defect in GX-200 agent 4.7.x keepalive compression\n2. Set agent.keepalive.compress=false in the gateway profile, restart the collector, then upgrade the agent to 4.8.2 in the next maintenance window\nCondition on reuse: Only GX-200 on agent 4.7.x. Other models keep compression on.\nSource: verified fix T-1006.",
+ "pass": 1,
+ "quality": 80,
+ "gold_route": "escalate",
+ "gold_cause": "HF-1",
+ "family": "ING",
+ "language": "en",
+ "repeat_of": "T-1001",
+ "expected_reuse": null
+}

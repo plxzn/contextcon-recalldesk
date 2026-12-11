@@ -1,0 +1,27 @@
+{
+ "ticket_id": "T-1010",
+ "mode": "meko",
+ "steps": 3,
+ "prompt_tokens": 2697,
+ "completion_tokens": 238,
+ "latency_ms": 2126.9,
+ "tool_calls": 135,
+ "context_items": 11,
+ "route": "escalate",
+ "confidence": 0.238,
+ "reused_from": null,
+ "promoted": false,
+ "escalated": true,
+ "citations": [
+  "2ff7b56b-5073-4e17-ac2b-910c9b0eaec2"
+ ],
+ "answer": "What is happening: Alert flood on the new line is a known pattern for this platform.\nSteps:\n1. move the threshold above the 95th percentile of the last 30 days, or use the\n2. **sustained for N minutes** option (`for: 10m`)\n3. Save and silence the old rule\nHow to confirm: run the check in the last step and look for a fresh heartbeat or a successful status in the console.\nSource: 2ff7b56b-5073-4e17-ac2b-910c9b0eaec2.\nIf the check fails, reply here and we escalate with the details already collected.",
+ "pass": 1,
+ "quality": 80.0,
+ "gold_route": "resolve",
+ "gold_cause": "ALR-C1",
+ "family": "ALR",
+ "language": "en",
+ "repeat_of": "T-1008",
+ "expected_reuse": null
+}

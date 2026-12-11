@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RecallDesk — ContextCon (YugabyteDB / Meko)</title>
+<style>
+  :root { --bg:#0d1117; --panel:#111823; --fg:#e6edf3; --dim:#8b949e; --accent:#1f7a8c; --warm:#c98b3a; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+         line-height:1.6; }
+  header { padding:72px 24px 40px; border-top:6px solid var(--accent); max-width:1080px; margin:0 auto; }
+  h1 { font-size:44px; margin:0 0 8px; letter-spacing:-1px; }
+  .sub { color:var(--dim); font-size:18px; margin-bottom:28px; }
+  main { max-width:1080px; margin:0 auto; padding:0 24px 96px; }
+  h2 { margin-top:56px; font-size:26px; border-bottom:1px solid #222c3a; padding-bottom:10px; }
+  h3 { margin-top:32px; font-size:19px; color:var(--accent); }
+  a { color:#58b8c9; }
+  code, pre { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+  pre { background:#0a0f16; border:1px solid #1c2532; padding:18px; overflow-x:auto; border-radius:8px;
+        font-size:14px; line-height:1.5; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; margin:24px 0; }
+  .card { background:var(--panel); border:1px solid #1c2532; border-radius:10px; padding:20px; }
+  .big { font-size:34px; font-weight:700; color:#58b8c9; }
+  .label { color:var(--dim); font-size:13px; text-transform:uppercase; letter-spacing:.6px; }
+  table { width:100%; border-collapse:collapse; margin:18px 0; font-size:15px; }
+  th, td { text-align:left; padding:10px 12px; border-bottom:1px solid #1c2532; }
+  th { color:var(--dim); font-weight:600; font-size:13px; text-transform:uppercase; letter-spacing:.5px; }
+  video { width:100%; border-radius:10px; border:1px solid #1c2532; background:#000; }
+  .note { border-left:3px solid var(--warm); padding:12px 18px; background:#161210; color:#e8dccb;
+          border-radius:0 8px 8px 0; }
+  footer { color:var(--dim); font-size:14px; border-top:1px solid #1c2532; margin-top:64px; padding-top:24px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>RecallDesk</h1>
+  <div class="sub">A support desk that never solves the same ticket twice.<br>
+  ContextCon: Remember Everything · YugabyteDB / Meko · theme 02 “Never Solve It Twice”.</div>
+  <pre>triage:tier1 → resolver:tier2 → curator:memory → human
+                  one Meko datapack: knowledge · memory · collective memory · conversations · traces</pre>
+</header>
+
+<main>
+  <div class="grid">
+    <div class="card"><div class="label">Prompt tokens / ticket</div><div class="big">−71.1%</div>
+      <div class="label">11,058 → 3,191</div></div>
+    <div class="card"><div class="label">Quality (0–100)</div><div class="big">74.5</div>
+      <div class="label">baseline 71.7, same scorer</div></div>
+    <div class="card"><div class="label">Runs measured</div><div class="big">84 × 2</div>
+      <div class="label">42 tickets, 2 passes, both pipelines</div></div>
+    <div class="card"><div class="label">Cost of the run</div><div class="big">$0</div>
+      <div class="label">open-source Meko, no account, no card</div></div>
+  </div>
+
+  <h2>Demo (2 min 53 s)</h2>
+  <video controls preload="metadata" src="demo/recalldesk-demo.mp4"></video>
+  <p class="label">Every number and answer in the video is read from the run's own JSON
+    (<code>results/latest.json</code>, <code>results/audit-evidence.json</code>).</p>
+
+  <h2>What happens to one ticket</h2>
+<pre>T-1001  Site 41 offline since last night (E-4012)    3 steps  → escalated (retrieval miss, see limits)
+T-1002  same error code, another customer           3 steps  → resolved; fix stored as memory
+T-1006  GX-200 drops telemetry, not in any runbook  3 steps  → escalated; lead answers
+                                                            → answer promoted to collective memory
+T-1007  same GX-200 defect, another site            2 steps  → reuses the human's fix, cites it</pre>
+
+  <h2>Where the answer came from</h2>
+  <p>Ticket T-1007 was answered in two turns because a human had already answered the same
+  defect at another site. That is the datapack's record, not a caption:</p>
+
+  <h3>collective memory (promoted after the human's answer)</h3>
+<pre>{ "id": "5c58d9b9-68e7-45bf-9ff4-e84d7b1aa38f",
+  "agent_id": "curator:memory",
+  "data": "Gateway GX-200 with agent 4.7.x stops sending telemetry every 90 s; …
+           FIX: Vendor defect in GX-200 agent 4.7.x keepalive compression. Set
+           agent.keepalive.compress=false …, upgrade the agent to 4.8.2 …
+           (ticket T-1006, verified by Support lead J. Park on 2026-11-19; condition: …)" }</pre>
+
+  <h3>triage:tier1 · stored conversation</h3>
+<pre>plan       ["search memory and knowledge before solving", "classify the ticket"]
+reasoning  best match 5c58d9b9… at confidence 0.637
+output     {"family": "5c58d9b9…", "severity": "P2", "confidence": 0.637}</pre>
+
+  <h3>resolver:tier2 · stored conversation</h3>
+<pre>plan       ["reuse the verified fix instead of re-deriving it"]
+reasoning  reused fix 5c58d9b9… at score 0.637
+answer     … Vendor defect in GX-200 agent 4.7.x keepalive compression …
+           Source: verified fix T-1006.</pre>
+
+  <h2>Results</h2>
+  <table>
+    <tr><th>Metric</th><th>No memory (context stuffing)</th><th>Meko</th><th>Difference</th></tr>
+    <tr><td>Prompt tokens per ticket</td><td>11,058</td><td>3,191</td><td>−71.1%</td></tr>
+    <tr><td>Total prompt tokens</td><td>928,902</td><td>268,022</td><td>3.47× fewer</td></tr>
+    <tr><td>Agent steps per ticket</td><td>3.00</td><td>2.83</td><td>−5.7%</td></tr>
+    <tr><td>Quality score (0–100)</td><td>71.7</td><td>74.5</td><td>+2.8</td></tr>
+  </table>
+  <p class="label">Baseline = every prompt carries the whole corpus (10 documents, ~11k tokens), no
+    cross-ticket memory. Same three agents, same model, same scorer.</p>
+
+  <div class="note">
+    <strong>Honest limits.</strong> The reference model is a keyword-grounder, not a reasoning
+    model, so it cannot beat its context — which is what we measure. Korean tickets retrieve
+    worse (no lexical overlap with English runbooks) unless they share an error code. A
+    score-only reuse rule once poisoned memory (quality 75 → 14 / 100); reuse now needs an
+    identifier match. Full write-up: <code>docs/LIMITATIONS.md</code>.
+  </div>
+
+  <h2>How Meko is used</h2>
+  <table>
+    <tr><th>Meko feature</th><th>Where</th></tr>
+    <tr><td>Datapack</td><td>one governed context space per run</td></tr>
+    <tr><td>Knowledge base</td><td>10 runbooks + policies, uploaded once, searched</td></tr>
+    <tr><td>context_search</td><td>triage: memory + knowledge + past conversations in one call</td></tr>
+    <tr><td>memory_add / memory_promote</td><td>curator: approved fixes → memory; human fixes → collective memory</td></tr>
+    <tr><td>Conversations</td><td>one stored thread per agent per ticket (the handoff is the trace)</td></tr>
+    <tr><td>Artifacts</td><td>the run's audit report is stored in the datapack</td></tr>
+    <tr><td>datapack_metrics</td><td>Meko's own token accounting, published next to ours</td></tr>
+  </table>
+
+  <h2>Run it</h2>
+<pre>curl -fsSL https://mekodata.ai/install.sh | sh      # open-source Meko, one binary, no account
+meko start && meko status                           # wait for "Context engine ready"
+
+git clone https://github.com/plxzn/contextcon-recalldesk.git && cd contextcon-recalldesk
+pip install -r requirements.txt
+python -m recalldesk.cli setup        # datapack + knowledge base
+python -m recalldesk.cli demo         # the four tickets above
+python -m recalldesk.cli benchmark    # 42 tickets × 2 passes × 2 pipelines
+python -m recalldesk.cli report       # tables, figures, traces</pre>
+
+  <footer>
+    <a href="https://github.com/plxzn/contextcon-recalldesk">GitHub repository</a> ·
+    <a href="docs/ARCHITECTURE.md">Architecture</a> ·
+    <a href="docs/MEKO_USAGE.md">Meko usage</a> ·
+    <a href="docs/METHODOLOGY.md">Methodology</a> ·
+    <a href="docs/RESULTS.md">Results</a> ·
+    <a href="docs/LIMITATIONS.md">Limitations</a> ·
+    <a href="docs/AUDIT.md">Audit walkthrough</a>
+    <p>Synthetic data only. MIT licensed.</p>
+  </footer>
+</main>
+</body>
+</html>

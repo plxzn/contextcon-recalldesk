@@ -1,0 +1,29 @@
+{
+ "HF-1": {
+  "ticket": "T-1006",
+  "symptom": "Gateway GX-200 with agent 4.7.x stops sending telemetry every 90 s; E-5001 in the agent log, collector restarts, no certificate or firewall problem.",
+  "fix": "Vendor defect in GX-200 agent 4.7.x keepalive compression. Set agent.keepalive.compress=false in the gateway profile, restart the collector, then upgrade the agent to 4.8.2 in the next maintenance window.",
+  "actions": [
+   "disable_keepalive_compression",
+   "upgrade_agent_482",
+   "restart_collector"
+  ],
+  "verified_by": "Support lead J. Park",
+  "verified_at": "2026-11-19",
+  "condition": "Only GX-200 on agent 4.7.x. Other models keep compression on.",
+  "doc": "human"
+ },
+ "HF-2": {
+  "ticket": "T-1023",
+  "symptom": "Korean customer (KR VAT id) billed by the EU entity sees 10 % VAT on the invoice and Finance says the tax country must not be changed casually.",
+  "fix": "Apply the Korea-EU reverse-charge treatment: keep the EU entity, set the tax line to reverse charge (0 % VAT) with the note 'Reverse charge - VAT to be accounted for by the recipient', and issue a corrected invoice. Each case needs Finance approval, so support prepares it and escalates.",
+  "actions": [
+   "reverse_charge_note",
+   "escalate_finance"
+  ],
+  "verified_by": "Billing lead M. Seo",
+  "verified_at": "2026-11-22",
+  "condition": "Korean VAT registered customers billed by the EU entity only.",
+  "doc": "human"
+ }
+}

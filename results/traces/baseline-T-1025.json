@@ -1,0 +1,27 @@
+{
+ "ticket_id": "T-1025",
+ "mode": "baseline",
+ "steps": 3,
+ "prompt_tokens": 11041,
+ "completion_tokens": 202,
+ "latency_ms": 3.1,
+ "tool_calls": 0,
+ "context_items": 20,
+ "route": "escalate",
+ "confidence": 0.159,
+ "reused_from": null,
+ "promoted": false,
+ "escalated": true,
+ "citations": [
+  "05-billing"
+ ],
+ "answer": "What is happening: Seat proration on a smaller invoice is a known pattern for this platform.\nSteps:\n1. explain the proration with the exact seat-days, and confirm the next invoice returns\n2. to the contract value\n3. Do not issue a credit when the proration is correct\nHow to confirm: run the check in the last step and look for a fresh heartbeat or a successful status in the console.\nSource: 05-billing.\nIf the check fails, reply here and we escalate with the details already collected.",
+ "pass": 1,
+ "quality": 80.0,
+ "gold_route": "resolve",
+ "gold_cause": "BIL-C1",
+ "family": "BIL",
+ "language": "en",
+ "repeat_of": "T-1020",
+ "expected_reuse": null
+}

@@ -1,0 +1,27 @@
+{
+ "ticket_id": "T-1019",
+ "mode": "meko",
+ "steps": 3,
+ "prompt_tokens": 2621,
+ "completion_tokens": 216,
+ "latency_ms": 1649.1,
+ "tool_calls": 215,
+ "context_items": 12,
+ "route": "escalate",
+ "confidence": 0.4,
+ "reused_from": null,
+ "promoted": false,
+ "escalated": true,
+ "citations": [
+  "264de063-85c0-4957-8d7c-7af9b2af2c18"
+ ],
+ "answer": "What is happening: Export call returns 400 for a 60 day range is a known pattern for this platform.\nSteps:\n1. use `limit<=5000` with cursor pagination, or the async export endpoint for ranges\n2. wider than 24 hours\nHow to confirm: run the check in the last step and look for a fresh heartbeat or a successful status in the console.\nSource: 264de063-85c0-4957-8d7c-7af9b2af2c18.\nIf the check fails, reply here and we escalate with the details already collected.",
+ "pass": 1,
+ "quality": 80.0,
+ "gold_route": "resolve",
+ "gold_cause": "API-C4",
+ "family": "API",
+ "language": "en",
+ "repeat_of": "T-1016",
+ "expected_reuse": null
+}

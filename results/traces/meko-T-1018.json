@@ -1,0 +1,27 @@
+{
+ "ticket_id": "T-1018",
+ "mode": "meko",
+ "steps": 3,
+ "prompt_tokens": 2372,
+ "completion_tokens": 243,
+ "latency_ms": 1820.8,
+ "tool_calls": 206,
+ "context_items": 11,
+ "route": "escalate",
+ "confidence": 0.248,
+ "reused_from": null,
+ "promoted": false,
+ "escalated": true,
+ "citations": [
+  "264de063-85c0-4957-8d7c-7af9b2af2c18"
+ ],
+ "answer": "What is happening: Integration slowed after onboarding a new site is a known pattern for this platform.\nSteps:\n1. Document: 04-api-rate-limits\n2. Section: Runbook RB-API: 429 rate limits and batch failures > Symptoms\n3. - `429 Too Many Requests` with `X-RateLimit-Remaining: 0`\n4. - Nightly batch jobs fail halfway and retry from the start\n5. - One integration degrades after a new site was onboarded\nHow to confirm: run the check in the last step and look for a fresh heartbeat or a successful status in the console.\nSource: 264de063-85c0-4957-8d7c-7af9b2af2c18.\nIf the check fails, reply here and we escalate with the details already collected.",
+ "pass": 1,
+ "quality": 55.0,
+ "gold_route": "resolve",
+ "gold_cause": "API-C1",
+ "family": "API",
+ "language": "en",
+ "repeat_of": "T-1016",
+ "expected_reuse": null
+}

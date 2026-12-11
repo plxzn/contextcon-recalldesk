@@ -1,0 +1,27 @@
+{
+ "ticket_id": "T-1014",
+ "mode": "meko",
+ "steps": 2,
+ "prompt_tokens": 3279,
+ "completion_tokens": 367,
+ "latency_ms": 834.3,
+ "tool_calls": 171,
+ "context_items": 19,
+ "route": "resolve",
+ "confidence": 0.621,
+ "reused_from": "T-1012",
+ "promoted": false,
+ "escalated": false,
+ "citations": [
+  "5e5d39f6-7c94-4bdb-a6a7-7818dc4d01c0"
+ ],
+ "answer": "What is happening: SAML signature invalid after certificate renewal is a known pattern for this platform.\nSteps:\n1. Verified fix (SSO) for Whole team stuck in a login loop\n2. Codes: SAML_CLOCK_SKEW\n3. Document: 03-sso-login; Section: Runbook RB-SSO: Login loop and SAML errors > Symptoms; - The browser bounces between the IdP and OrbiPulse and lands back on the login page; - Error `SAML_INVALID_SIGNATURE`, `SAML_CLOCK_SKEW`, or `missing_attribute: email`; - One team can sign in while another cannot\n4. Learned from ticket T-1012\nHow to confirm: run the check in the last step and look for a fresh heartbeat or a successful status in the console.\nSource: 5e5d39f6-7c94-4bdb-a6a7-7818dc4d01c0.\nIf the check fails, reply here and we escalate with the details already collected.",
+ "pass": 1,
+ "quality": 50.0,
+ "gold_route": "resolve",
+ "gold_cause": "SSO-C3",
+ "family": "SSO",
+ "language": "en",
+ "repeat_of": "T-1012",
+ "expected_reuse": null
+}

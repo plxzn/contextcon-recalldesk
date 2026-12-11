@@ -1,0 +1,27 @@
+{
+ "ticket_id": "T-1023",
+ "mode": "meko",
+ "steps": 3,
+ "prompt_tokens": 1898,
+ "completion_tokens": 290,
+ "latency_ms": 2250.7,
+ "tool_calls": 255,
+ "context_items": 6,
+ "route": "escalate",
+ "confidence": 0.286,
+ "reused_from": null,
+ "promoted": true,
+ "escalated": true,
+ "citations": [
+  "c7908768-085a-4b6b-b8bf-7d36d8c03c9d"
+ ],
+ "answer": "What is happening: this case is not in our runbooks yet, so it went to a specialist.\nSteps (verified by Billing lead M. Seo on 2026-11-22):\n1. Apply the Korea-EU reverse-charge treatment: keep the EU entity, set the tax line to reverse charge (0 % VAT) with the note 'Reverse charge - VAT to be accounted for by the recipient', and issue a corrected invoice\n2. Each case needs Finance approval, so support prepares it and escalates\nCondition on reuse: Korean VAT registered customers billed by the EU entity only.\nSource: verified fix T-1023.",
+ "pass": 1,
+ "quality": 80,
+ "gold_route": "escalate",
+ "gold_cause": "HF-2",
+ "family": "BIL",
+ "language": "en",
+ "repeat_of": "T-1020",
+ "expected_reuse": null
+}

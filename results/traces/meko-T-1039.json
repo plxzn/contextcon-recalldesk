@@ -1,0 +1,27 @@
+{
+ "ticket_id": "T-1039",
+ "mode": "meko",
+ "steps": 3,
+ "prompt_tokens": 2265,
+ "completion_tokens": 208,
+ "latency_ms": 2032.4,
+ "tool_calls": 395,
+ "context_items": 10,
+ "route": "escalate",
+ "confidence": 0.522,
+ "reused_from": null,
+ "promoted": false,
+ "escalated": true,
+ "citations": [
+  "02617891-2337-4c56-a629-fe4128860734"
+ ],
+ "answer": "What is happening: 대시보드 로딩이 20초 걸립니다 is a known pattern for this platform.\nSteps:\n1. switch the widget to `resolution=1h` for ranges over 7 days, or use a rollup bucket\n2. Keep raw resolution for incident views only\nHow to confirm: run the check in the last step and look for a fresh heartbeat or a successful status in the console.\nSource: 02617891-2337-4c56-a629-fe4128860734.\nIf the check fails, reply here and we escalate with the details already collected.",
+ "pass": 1,
+ "quality": 80.0,
+ "gold_route": "resolve",
+ "gold_cause": "DSH-C1",
+ "family": "DSH",
+ "language": "ko",
+ "repeat_of": "T-1032",
+ "expected_reuse": null
+}

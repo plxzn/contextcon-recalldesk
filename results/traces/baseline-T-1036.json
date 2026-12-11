@@ -1,0 +1,27 @@
+{
+ "ticket_id": "T-1036",
+ "mode": "baseline",
+ "steps": 3,
+ "prompt_tokens": 11035,
+ "completion_tokens": 212,
+ "latency_ms": 2.8,
+ "tool_calls": 0,
+ "context_items": 20,
+ "route": "escalate",
+ "confidence": 0.45,
+ "reused_from": null,
+ "promoted": false,
+ "escalated": true,
+ "citations": [
+  "04-api-rate-limits"
+ ],
+ "answer": "What is happening: 야간 배치가 429로 중간에 끊깁니다 is a known pattern for this platform.\nSteps:\n1. batch requests (`POST /v2/samples:batch`, up to 500 samples per call), spread the\n2. job with a token bucket, and honour `Retry-After` on 429\n3. Upgrade is the customer's\n4. decision, never something support promises\nHow to confirm: run the check in the last step and look for a fresh heartbeat or a successful status in the console.\nSource: 04-api-rate-limits.\nIf the check fails, reply here and we escalate with the details already collected.",
+ "pass": 1,
+ "quality": 80.0,
+ "gold_route": "resolve",
+ "gold_cause": "API-C1",
+ "family": "API",
+ "language": "ko",
+ "repeat_of": "T-1016",
+ "expected_reuse": null
+}

@@ -1,0 +1,27 @@
+{
+ "ticket_id": "T-1028",
+ "mode": "meko",
+ "steps": 3,
+ "prompt_tokens": 2861,
+ "completion_tokens": 217,
+ "latency_ms": 1655.6,
+ "tool_calls": 300,
+ "context_items": 15,
+ "route": "resolve",
+ "confidence": 0.44,
+ "reused_from": null,
+ "promoted": false,
+ "escalated": true,
+ "citations": [
+  "d7507e63-7788-446b-a00d-43bfd106d034"
+ ],
+ "answer": "What is happening: Org-wide export fails, single site works is a known pattern for this platform.\nSteps:\n1. Document: 06-exports\n2. Section: Runbook RB-EXP: Export and report timeouts > Symptoms\n3. - Export progress stays at 0 %, then fails with `504` or `export_timeout`\n4. - Scheduled reports arrive empty at 06:00\n5. - A download works for one site but not for the whole org\nHow to confirm: run the check in the last step and look for a fresh heartbeat or a successful status in the console.\nSource: d7507e63-7788-446b-a00d-43bfd106d034.\nIf the check fails, reply here and we escalate with the details already collected.",
+ "pass": 1,
+ "quality": 50.0,
+ "gold_route": "resolve",
+ "gold_cause": "EXP-C1",
+ "family": "EXP",
+ "language": "en",
+ "repeat_of": "T-1026",
+ "expected_reuse": null
+}

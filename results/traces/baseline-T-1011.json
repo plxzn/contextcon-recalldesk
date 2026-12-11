@@ -1,0 +1,27 @@
+{
+ "ticket_id": "T-1011",
+ "mode": "baseline",
+ "steps": 3,
+ "prompt_tokens": 11061,
+ "completion_tokens": 223,
+ "latency_ms": 3.2,
+ "tool_calls": 0,
+ "context_items": 20,
+ "route": "escalate",
+ "confidence": 0.196,
+ "reused_from": null,
+ "promoted": false,
+ "escalated": true,
+ "citations": [
+  "02-alert-storms"
+ ],
+ "answer": "What is happening: Alerts flap every few minutes is a known pattern for this platform.\nSteps:\n1. add hysteresis (separate fire and resolve thresholds, e.g\n2. fire at 8.0 bar,\n3. resolve at 7.4 bar)\n4. ## Escalate when\n5. - The storm is caused by a metric that is simply wrong (sensor calibration)\n6. three sample values and route to Field Service; do not change thresholds to hide it\nHow to confirm: run the check in the last step and look for a fresh heartbeat or a successful status in the console.\nSource: 02-alert-storms.\nIf the check fails, reply here and we escalate with the details already collected.",
+ "pass": 1,
+ "quality": 80.0,
+ "gold_route": "resolve",
+ "gold_cause": "ALR-C4",
+ "family": "ALR",
+ "language": "en",
+ "repeat_of": "T-1008",
+ "expected_reuse": null
+}

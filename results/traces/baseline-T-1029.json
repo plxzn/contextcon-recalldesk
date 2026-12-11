@@ -1,0 +1,27 @@
+{
+ "ticket_id": "T-1029",
+ "mode": "baseline",
+ "steps": 3,
+ "prompt_tokens": 11043,
+ "completion_tokens": 197,
+ "latency_ms": 3.1,
+ "tool_calls": 0,
+ "context_items": 20,
+ "route": "escalate",
+ "confidence": 0.332,
+ "reused_from": null,
+ "promoted": false,
+ "escalated": true,
+ "citations": [
+  "07-webhooks"
+ ],
+ "answer": "What is happening: Webhooks rejected with 401 since the secret rotation is a known pattern for this platform.\nSteps:\n1. update the endpoint secret, then replay one delivery from **Deliveries > Replay**\n2. Keep both secrets valid during the rotation window\nHow to confirm: run the check in the last step and look for a fresh heartbeat or a successful status in the console.\nSource: 07-webhooks.\nIf the check fails, reply here and we escalate with the details already collected.",
+ "pass": 1,
+ "quality": 80.0,
+ "gold_route": "resolve",
+ "gold_cause": "WHK-C1",
+ "family": "WHK",
+ "language": "en",
+ "repeat_of": null,
+ "expected_reuse": null
+}

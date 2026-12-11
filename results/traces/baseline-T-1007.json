@@ -1,0 +1,27 @@
+{
+ "ticket_id": "T-1007",
+ "mode": "baseline",
+ "steps": 3,
+ "prompt_tokens": 11150,
+ "completion_tokens": 264,
+ "latency_ms": 3.6,
+ "tool_calls": 0,
+ "context_items": 20,
+ "route": "escalate",
+ "confidence": 0.191,
+ "reused_from": null,
+ "promoted": false,
+ "escalated": true,
+ "citations": [
+  "01-ingestion-gaps"
+ ],
+ "answer": "What is happening: Second GX-200 site with the same 90-second drop is a known pattern for this platform.\nSteps:\n1. check `journalctl -u orbi-collector`, clear the corrupt spool\n2. (`orbi-agent spool reset`), restart the collector\n3. If it still loops, fall back to the\n4. previous agent version and open a vendor ticket\n5. ## Escalate when\n6. - The site uses gateway model **GX-200** with agent 4.7.x (known vendor defect; see the\nHow to confirm: run the check in the last step and look for a fresh heartbeat or a successful status in the console.\nSource: 01-ingestion-gaps.\nIf the check fails, reply here and we escalate with the details already collected.",
+ "pass": 1,
+ "quality": 46.666666666666664,
+ "gold_route": "resolve",
+ "gold_cause": "HF-1",
+ "family": "ING",
+ "language": "en",
+ "repeat_of": "T-1006",
+ "expected_reuse": "HF-1"
+}

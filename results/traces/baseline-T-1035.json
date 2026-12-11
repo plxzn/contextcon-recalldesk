@@ -1,0 +1,27 @@
+{
+ "ticket_id": "T-1035",
+ "mode": "baseline",
+ "steps": 3,
+ "prompt_tokens": 11042,
+ "completion_tokens": 221,
+ "latency_ms": 2.8,
+ "tool_calls": 0,
+ "context_items": 20,
+ "route": "escalate",
+ "confidence": 0.257,
+ "reused_from": null,
+ "promoted": false,
+ "escalated": true,
+ "citations": [
+  "01-ingestion-gaps"
+ ],
+ "answer": "What is happening: 어제부터 게이트웨이 데이터가 안 올라옵니다 is a known pattern for this platform.\nSteps:\n1. rotate the agent certificate from **Settings > Devices > Credentials**, then\n2. restart the collector so it reloads the new chain:\n3. orbi-agent cert rotate --serial <SERIAL>\n4. orbi-agent restart collector\n5. `orbi-agent diag --egress`; the next heartbeat should appear within 60 s\nHow to confirm: run the check in the last step and look for a fresh heartbeat or a successful status in the console.\nSource: 01-ingestion-gaps.\nIf the check fails, reply here and we escalate with the details already collected.",
+ "pass": 1,
+ "quality": 80.0,
+ "gold_route": "resolve",
+ "gold_cause": "ING-C1",
+ "family": "ING",
+ "language": "ko",
+ "repeat_of": "T-1001",
+ "expected_reuse": null
+}

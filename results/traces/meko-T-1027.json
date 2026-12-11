@@ -1,0 +1,27 @@
+{
+ "ticket_id": "T-1027",
+ "mode": "meko",
+ "steps": 3,
+ "prompt_tokens": 2492,
+ "completion_tokens": 213,
+ "latency_ms": 2000.3,
+ "tool_calls": 291,
+ "context_items": 12,
+ "route": "escalate",
+ "confidence": 0.395,
+ "reused_from": null,
+ "promoted": false,
+ "escalated": true,
+ "citations": [
+  "d7507e63-7788-446b-a00d-43bfd106d034"
+ ],
+ "answer": "What is happening: Scheduled report arrives empty is a known pattern for this platform.\nSteps:\n1. set the schedule to at least 2× the observed duration, and enable\n2. **skip if previous run is still active**\nHow to confirm: run the check in the last step and look for a fresh heartbeat or a successful status in the console.\nSource: d7507e63-7788-446b-a00d-43bfd106d034.\nIf the check fails, reply here and we escalate with the details already collected.",
+ "pass": 1,
+ "quality": 80.0,
+ "gold_route": "resolve",
+ "gold_cause": "EXP-C3",
+ "family": "EXP",
+ "language": "en",
+ "repeat_of": "T-1026",
+ "expected_reuse": null
+}

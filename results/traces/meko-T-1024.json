@@ -1,0 +1,27 @@
+{
+ "ticket_id": "T-1024",
+ "mode": "meko",
+ "steps": 3,
+ "prompt_tokens": 6151,
+ "completion_tokens": 288,
+ "latency_ms": 2768.3,
+ "tool_calls": 265,
+ "context_items": 34,
+ "route": "escalate",
+ "confidence": 0.359,
+ "reused_from": null,
+ "promoted": false,
+ "escalated": true,
+ "citations": [
+  "7164c54e40fb4892f35079348f76501a"
+ ],
+ "answer": "What is happening: Same reverse-charge issue for our second legal entity is a known pattern for this platform.\nSteps:\n1. Apply the Korea-EU reverse-charge treatment: keep the EU entity, set the tax line to reverse charge (0 % VAT) with the note 'Reverse charge - VAT to be accounted for by the recipient', and issue a corrected invoice\n2. Each case needs Finance approval, so support prepares it and escalates\n3. (ticket T-1023, verified by Billing lead M\n4. Seo on 2026-11-22; condition: Korean VAT registered customers billed by the EU entity only.)\nHow to confirm: run the check in the last step and look for a fresh heartbeat or a successful status in the console.\nSource: 7164c54e40fb4892f35079348f76501a.\nIf the check fails, reply here and we escalate with the details already collected.",
+ "pass": 1,
+ "quality": 100.0,
+ "gold_route": "escalate",
+ "gold_cause": "HF-2",
+ "family": "BIL",
+ "language": "en",
+ "repeat_of": "T-1023",
+ "expected_reuse": null
+}

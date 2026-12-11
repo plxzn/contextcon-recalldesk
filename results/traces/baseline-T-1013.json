@@ -1,0 +1,27 @@
+{
+ "ticket_id": "T-1013",
+ "mode": "baseline",
+ "steps": 3,
+ "prompt_tokens": 11047,
+ "completion_tokens": 200,
+ "latency_ms": 3.2,
+ "tool_calls": 0,
+ "context_items": 20,
+ "route": "escalate",
+ "confidence": 0.225,
+ "reused_from": null,
+ "promoted": false,
+ "escalated": true,
+ "citations": [
+  "03-sso-login"
+ ],
+ "answer": "What is happening: SSO works but no users are provisioned is a known pattern for this platform.\nSteps:\n1. map the IdP attribute `mail` (or `email`) to `email` in the SSO app configuration,\n2. re-run the connection test\nHow to confirm: run the check in the last step and look for a fresh heartbeat or a successful status in the console.\nSource: 03-sso-login.\nIf the check fails, reply here and we escalate with the details already collected.",
+ "pass": 1,
+ "quality": 80.0,
+ "gold_route": "resolve",
+ "gold_cause": "SSO-C2",
+ "family": "SSO",
+ "language": "en",
+ "repeat_of": "T-1012",
+ "expected_reuse": null
+}

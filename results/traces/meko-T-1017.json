@@ -1,0 +1,27 @@
+{
+ "ticket_id": "T-1017",
+ "mode": "meko",
+ "steps": 3,
+ "prompt_tokens": 4531,
+ "completion_tokens": 210,
+ "latency_ms": 1420.8,
+ "tool_calls": 197,
+ "context_items": 23,
+ "route": "escalate",
+ "confidence": 0.246,
+ "reused_from": null,
+ "promoted": false,
+ "escalated": true,
+ "citations": [
+  "264de063-85c0-4957-8d7c-7af9b2af2c18"
+ ],
+ "answer": "What is happening: Rate limit errors got worse after our retry patch is a known pattern for this platform.\nSteps:\n1. exponential backoff with jitter, starting at 1 s, capped at 60 s, maximum 5 attempts\nHow to confirm: run the check in the last step and look for a fresh heartbeat or a successful status in the console.\nSource: 264de063-85c0-4957-8d7c-7af9b2af2c18.\nIf the check fails, reply here and we escalate with the details already collected.",
+ "pass": 1,
+ "quality": 80.0,
+ "gold_route": "resolve",
+ "gold_cause": "API-C2",
+ "family": "API",
+ "language": "en",
+ "repeat_of": "T-1016",
+ "expected_reuse": null
+}

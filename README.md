@@ -8,12 +8,12 @@ next ticket already knows.
   error code resolves in **two agent turns** instead of three, with the original ticket cited.
 * A case no runbook covers goes to a human, and the human's answer is promoted into the
   datapack's **collective memory** - the very next ticket of that class reuses it.
-* Measured on 42 synthetic tickets, 2 passes, both pipelines: **71.1% fewer prompt tokens per
-  ticket** (11,058 → 3,191) with **quality unchanged or better** (71.7 → 74.5 /100).
+* Measured on 42 synthetic tickets, 2 passes, both pipelines: **71.0% fewer prompt tokens per
+  ticket** (11,058 → 3,204) with **quality unchanged or better** (71.7 → 74.5 /100).
 
 ```text
 no memory (context stuffing)   ███████████████████████████████████  11,058 tok/ticket   71.7 q
-Meko (shared context)          ██████████                            3,191 tok/ticket   74.5 q
+Meko (shared context)          ██████████                            3,204 tok/ticket   74.5 q
 ```
 
 ## What is in here

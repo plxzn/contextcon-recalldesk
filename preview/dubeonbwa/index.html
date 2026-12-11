@@ -186,6 +186,7 @@ const LABEL_KO = {money:'금액', date:'날짜', time:'시각', percent:'비율'
                   phone:'연락처', cond:'조건', term:'기간·단위', entity:'고유명사'};
 const SEV = {mismatch:'높음', fabricated:'높음', missing:'중간', flip:'높음'};
 const MISSING_KINDS = ['money','date','time','percent','phone','cond','term'];
+const MISSING_COND = ['취소','환불','위약금','불참','자동결제','선착순','중복','제외'];
 
 const SENT_SPLIT = /(?<=[.!?。])\s+|\n+/;
 
@@ -345,7 +346,7 @@ function analyze(src, ai){
   }
   // 2) 같은 라벨(앵커) 안에서 값이 바뀐 경우
   for (const kind of ['money','date','time','percent','qty','phone']){
-    const anchors = new Set(S.filter(f => f.kind === kind).map(f => f.anchor));
+    const anchors = new Set(S.filter(f => f.kind === kind && f.anchor).map(f => f.anchor));
     for (const anchor of anchors){
       const sg = S.filter(f => f.kind === kind && f.anchor === anchor);
       const ag = A.filter(f => f.kind === kind && f.anchor === anchor);
@@ -382,6 +383,7 @@ function analyze(src, ai){
     if (!MISSING_KINDS.includes(f.kind)) continue;
     if ((aiset[f.kind] || new Set()).has(f.value)) continue;
     if (usedSrc.has(f.raw)) continue;
+    if (f.kind === 'cond'){ if (!MISSING_COND.includes(f.value)) continue; }
     if (f.kind === 'cond' || f.kind === 'term'){
       if (seenCondSent.has(f.sent)) continue;
       seenCondSent.add(f.sent);
